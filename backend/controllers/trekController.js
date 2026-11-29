@@ -18,7 +18,7 @@ exports.getTreks = async (req, res, next) => {
       sortBy
     } = req.query;
 
-    const filter = {};
+    const filter = { state: 'Maharashtra' };
 
     // Search keyword
     if (search) {
@@ -153,6 +153,9 @@ exports.createTrek = async (req, res, next) => {
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/(^-|-$)+/g, '');
     }
+
+    // Lock state to Maharashtra
+    trekData.state = 'Maharashtra';
 
     const trek = await Trek.create(trekData);
 

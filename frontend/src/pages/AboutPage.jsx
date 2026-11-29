@@ -48,7 +48,7 @@ const AboutPage = () => {
                 Most trekking companies treat people like numbers on a conveyor belt. Massive 40-person herds, impersonal leads, and rigid timelines.
               </p>
               <p className="text-stone-600 text-sm mt-3 leading-relaxed">
-                At <strong>BEYOND 9 TO 5</strong>, we set out to build an intimate, authentic community. We design our itineraries specifically around working professionals’ calendars so you don’t have to burn endless annual leave to stand atop a 12,000+ ft Himalayan snow summit.
+                At <strong>BEYOND 9 TO 5</strong>, we set out to build an intimate, authentic community. We design our itineraries specifically around working professionals’ calendars so you don’t have to burn endless annual leave to explore the wild summits, ancient forts, and waterfalls of Maharashtra's Sahyadri ranges.
               </p>
             </div>
 
@@ -70,7 +70,7 @@ const AboutPage = () => {
             </div>
             <h3 className="font-bold text-lg text-forest-950 mb-2">Uncompromised Safety</h3>
             <p className="text-stone-600 text-xs sm:text-sm leading-relaxed">
-              Every single trek leader holds mountaineering certification from prestigious institutes (NIM Uttarkashi / HMI Darjeeling) with CPR & wilderness first aid training.
+              Every trek leader is a certified mountaineer with extensive Sahyadri terrain experience, first aid readiness, and specialized technical rock equipment.
             </p>
           </div>
 
@@ -80,7 +80,7 @@ const AboutPage = () => {
             </div>
             <h3 className="font-bold text-lg text-forest-950 mb-2">Intimate Group Chemistry</h3>
             <p className="text-stone-600 text-xs sm:text-sm leading-relaxed">
-              We strictly cap our group sizes at 16 to 18 adventurers. You arrive as individual travelers and leave with lifelong bonds and hiking companions.
+              We strictly cap our group sizes at 16 to 25 adventurers. You arrive as individual travelers and leave with lifelong bonds and hiking companions.
             </p>
           </div>
 
@@ -90,7 +90,7 @@ const AboutPage = () => {
             </div>
             <h3 className="font-bold text-lg text-forest-950 mb-2">Leave No Trace (LNT)</h3>
             <p className="text-stone-600 text-xs sm:text-sm leading-relaxed">
-              The Himalayas are sacred. We carry all plastic and waste back down the mountain and sponsor local trail cleanup drives on every single expedition.
+              The Sahyadris and historic forts are our sacred heritage. We strictly carry all plastic and waste back down the mountain and sponsor local trail cleanups.
             </p>
           </div>
         </div>

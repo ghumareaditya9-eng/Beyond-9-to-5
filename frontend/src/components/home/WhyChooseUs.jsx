@@ -6,7 +6,7 @@ import {
   Utensils,
   Leaf,
   CheckCircle2,
-  Mountain
+  Bus
 } from 'lucide-react';
 
 const WhyChooseUs = () => {
@@ -14,32 +14,32 @@ const WhyChooseUs = () => {
     {
       icon: Briefcase,
       title: 'Crafted For The 9-to-5 Escape',
-      description: 'Our itineraries are specifically timed so you take minimum leave from work while maximizing deep mountain immersion and full mental reset.'
+      description: 'Leave your office in Pune or Mumbai on Friday night or early Saturday morning, conquer a Sahyadri summit, and be back refreshed before Monday.'
+    },
+    {
+      icon: Bus,
+      title: 'Hassle-Free Weekend Transit',
+      description: 'Private sanitized buses with designated pickup points across Pune (FC Road, Wakad, Swargate) and Mumbai (Dadar, Thane, Vashi, Panvel).'
     },
     {
       icon: ShieldCheck,
-      title: 'Certified Mountain Leaders',
-      description: 'Led exclusively by certified mountaineers (NIM / HMI alumni) equipped with high-altitude pulse oximeters, oxygen cylinders, and wilderness first aid.'
-    },
-    {
-      icon: Users,
-      title: 'Tight-Knit Small Batches',
-      description: 'We cap our groups at 16 to 18 adventurers. No chaotic crowds—just high-energy professionals, startup founders, and creators forging real bonds.'
+      title: 'Certified Sahyadri Mountain Leads',
+      description: 'Led exclusively by certified mountaineering trek leaders equipped with first aid, high-altitude oximeters, and technical rock safety gear.'
     },
     {
       icon: Utensils,
-      title: 'Nutritious Hot Trail Meals',
-      description: 'Freshly prepared vegetarian feasts, high-energy mountain soups, and warm desserts at 12,000 ft to keep your stamina peak every day.'
+      title: 'Authentic Maharashtrian Food',
+      description: 'Freshly cooked local village delicacies like chulivarch Pithla Bhakri, fiery Thecha, Solkadhi, and steaming hot poha at base villages.'
+    },
+    {
+      icon: Users,
+      title: 'High-Energy Young Professionals',
+      description: 'Strict group caps ensure you trek alongside ambitious professionals, software engineers, designers, and founders who love the wild.'
     },
     {
       icon: Leaf,
-      title: 'Leave No Trace (LNT) Ethics',
-      description: 'We practice strict green trekking guidelines. We carry our waste back and organize cleanup drives on every Himalayan pass we cross.'
-    },
-    {
-      icon: Mountain,
-      title: 'Premium 4-Season Gear',
-      description: 'Tested dome tents, fleece-lined sleeping bags rated down to -10°C, and technical snow microspikes provided without extra rental hassle.'
+      title: 'Leave No Trace (LNT) Sahyadris',
+      description: 'The historic forts and sacred Sahyadri trails are our heritage. We carry all plastic waste back and sponsor local village cleanups.'
     }
   ];
 
@@ -56,10 +56,10 @@ const WhyChooseUs = () => {
             <span>The Beyond 9 to 5 Difference</span>
           </div>
           <h2 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white">
-            Why Professionals Trek With Us
+            Why Working Professionals Trek With Us
           </h2>
           <p className="mt-4 text-stone-300 text-sm sm:text-base leading-relaxed">
-            We understand the toll of relentless corporate screen time. We designed Beyond 9 to 5 as the antidote: authentic, safe, and exhilarating high-altitude expeditions.
+            We understand the toll of relentless corporate screen time. We designed Beyond 9 to 5 as the ultimate weekend antidote across Maharashtra’s Sahyadri mountains.
           </p>
         </div>
 

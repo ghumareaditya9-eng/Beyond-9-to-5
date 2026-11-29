@@ -34,7 +34,7 @@ const GalleryPage = () => {
     }
   };
 
-  const categories = ['All', 'Summit Moments', 'Himalayas', 'Weekend Treks', 'Campsite Life', 'Community'];
+  const categories = ['All', 'Summit Moments', 'Sahyadri Forts', 'Weekend Treks', 'Campsite Life', 'Community'];
 
   return (
     <div className="bg-stone-50 min-h-screen py-12">
@@ -49,7 +49,7 @@ const GalleryPage = () => {
             Explorer Moments & Visual Chronicles
           </h1>
           <p className="mt-3 text-stone-600 text-sm leading-relaxed">
-            Real snapshots from Himalayan summits, Parvati river campsites, and high-altitude passes. All photos captured by our community members and expedition leaders.
+            Real snapshots from Sahyadri summits, Kokankada sunsets, secret waterfall trails, and weekend fort camps across Maharashtra. All captures by our community members and trek leads.
           </p>
         </div>
 

@@ -86,13 +86,13 @@ const ExploreTreksPage = () => {
         <div className="bg-forest-900 rounded-3xl p-8 sm:p-12 text-white mb-10 shadow-lg relative overflow-hidden">
           <div className="relative z-10 max-w-2xl">
             <span className="text-amber-400 font-bold text-xs uppercase tracking-widest block mb-2">
-              All Himalayan & Weekend Departures
+              Maharashtra Sahyadri Expeditions
             </span>
             <h1 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-tight">
-              Explore Our Treks & Expeditions
+              Explore Maharashtra with Beyond 9 to 5
             </h1>
             <p className="mt-3 text-stone-300 text-sm sm:text-base leading-relaxed">
-              Browse through certified high-altitude trails, snow summits, and Parvati Valley escapes. Use filters to match your schedule and fitness level.
+              Browse through certified Sahyadri fort ascents, secret waterfall trails, night sunrise peaks, and canyon descents. Convenient weekend departures from Pune and Mumbai.
             </p>
           </div>
           <div className="absolute right-0 bottom-0 translate-x-12 translate-y-12 opacity-10 pointer-events-none">
@@ -107,7 +107,7 @@ const ExploreTreksPage = () => {
               <Search className="w-5 h-5 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Search by trek name, destination, state (e.g., Kedarkantha, Himachal)..."
+                placeholder="Search by Maharashtra fort name or region (e.g., Harishchandragad, Kalsubai, Pune)..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="w-full pl-11 pr-4 py-3 bg-stone-50 rounded-xl text-sm border border-stone-200 focus:outline-none focus:border-forest-700 font-medium"
@@ -156,19 +156,21 @@ const ExploreTreksPage = () => {
               {/* Destination Filter */}
               <div>
                 <label className="block text-xs font-bold text-stone-700 uppercase mb-2">
-                  Destination Region
+                  Maharashtra Region
                 </label>
                 <select
                   value={destination}
                   onChange={(e) => setDestination(e.target.value)}
                   className="w-full bg-stone-50 border border-stone-200 rounded-xl text-xs font-medium p-2.5 text-stone-800 focus:outline-none"
                 >
-                  <option value="All">All Regions</option>
-                  <option value="Uttarakhand">Uttarakhand</option>
-                  <option value="Himachal Pradesh">Himachal Pradesh</option>
-                  <option value="Manali">Manali & Spiti</option>
-                  <option value="Parvati Valley">Parvati Valley (Kasol)</option>
-                  <option value="Sankri">Sankri (Garhwal)</option>
+                  <option value="All">All Maharashtra Regions</option>
+                  <option value="Pune">Pune Region</option>
+                  <option value="Ahmednagar">Ahmednagar Region</option>
+                  <option value="Nashik">Nashik / Igatpuri Region</option>
+                  <option value="Raigad">Raigad & Tamhini Ghat</option>
+                  <option value="Lonavala">Lonavala & Khandala</option>
+                  <option value="Bhandardara">Bhandardara Region</option>
+                  <option value="Satara">Satara Region</option>
                 </select>
               </div>
 

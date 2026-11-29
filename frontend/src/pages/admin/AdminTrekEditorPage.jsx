@@ -22,29 +22,29 @@ const AdminTrekEditorPage = () => {
     title: '',
     slug: '',
     tagline: '',
-    destination: '',
-    state: 'Uttarakhand',
+    destination: 'Ahmednagar Region',
+    state: 'Maharashtra',
     difficulty: 'Moderate',
-    durationDays: 5,
-    durationNights: 4,
-    price: 8499,
-    originalPrice: 11999,
-    altitude: '12,500 ft',
-    trekDistance: '20 km',
-    bestSeason: 'December to April',
-    maxGroupSize: 18,
-    pickupDropLocation: 'Dehradun Railway Station',
-    images: ['https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80'],
+    durationDays: 2,
+    durationNights: 1,
+    price: 1899,
+    originalPrice: 2399,
+    altitude: '4,670 ft',
+    trekDistance: '12 km',
+    bestSeason: 'June to February',
+    maxGroupSize: 25,
+    pickupDropLocation: 'Pune (FC Road / Wakad) | Mumbai (Dadar / Thane)',
+    images: ['https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80'],
     overview: '',
-    highlights: ['Scenic snow trails', 'Certified mountain leader', 'Piping hot meals'],
+    highlights: ['Breathtaking Kokankada 1,800 ft vertical drop', 'Certified Sahyadri mountain leads', 'Authentic Maharashtrian village meals (Pithla Bhakri)'],
     itinerary: [
-      { day: 1, title: 'Basecamp Arrival', description: 'Drive to roadhead basecamp and briefing.', distance: 'Drive', altitude: '6,400 ft', stay: 'Homestay', meals: 'Dinner' },
-      { day: 2, title: 'Trek to Camp 1', description: 'Ascend through pine forests to campsite.', distance: '4 km', altitude: '9,100 ft', stay: 'Tents', meals: 'All meals' }
+      { day: 1, title: 'Departure & Base Village Trek', description: 'Overnight bus departure from Pune/Mumbai, reach base village, trek ascent.', distance: '6 km', altitude: '3,200 ft', stay: 'Campsite / Caves', meals: 'Breakfast, Lunch, Dinner' },
+      { day: 2, title: 'Sunrise & Descent', description: 'Early morning sunrise view, explore summit plateau and descend to base village.', distance: '6 km', altitude: '4,670 ft', stay: 'Return Transit', meals: 'Breakfast, Lunch' }
     ],
-    inclusions: ['All meals during trek', 'Dome tents & sleeping bags', 'Certified trek leader', 'Forest permits'],
-    exclusions: ['Personal porterage', 'Personal clothing & boots', 'Insurance'],
+    inclusions: ['Pune/Mumbai to base village transit', 'All meals (Pithla Bhakri, Thecha, Dal Rice, Breakfast)', 'Camping tents & sleeping gear', 'Certified Sahyadri trek leader & first aid'],
+    exclusions: ['Personal expenses & bottled beverages', 'Anything not mentioned in inclusions'],
     batches: [
-      { batchId: 'BATCH-01', startDate: '2026-12-20', endDate: '2026-12-24', totalSlots: 18, bookedSlots: 0, status: 'available' }
+      { batchId: 'BATCH-MH01', startDate: '2026-12-05', endDate: '2026-12-06', totalSlots: 25, bookedSlots: 0, status: 'available' }
     ]
   });
 
@@ -265,7 +265,7 @@ const AdminTrekEditorPage = () => {
                     required
                     value={formData.title}
                     onChange={(e) => handleInputChange('title', e.target.value)}
-                    placeholder="e.g. Kedarkantha Winter Snow Trek"
+                    placeholder="e.g. Harishchandragad & Kokankada Cliff Trek"
                     className="w-full bg-stone-50 border border-stone-200 rounded-xl p-2.5 font-semibold text-forest-950"
                   />
                 </div>
@@ -276,7 +276,7 @@ const AdminTrekEditorPage = () => {
                     type="text"
                     value={formData.slug}
                     onChange={(e) => handleInputChange('slug', e.target.value)}
-                    placeholder="e.g. kedarkantha-winter-snow-trek"
+                    placeholder="e.g. harishchandragad-kokankada-trek"
                     className="w-full bg-stone-50 border border-stone-200 rounded-xl p-2.5 font-mono text-stone-700"
                   />
                 </div>
@@ -288,33 +288,31 @@ const AdminTrekEditorPage = () => {
                   type="text"
                   value={formData.tagline}
                   onChange={(e) => handleInputChange('tagline', e.target.value)}
-                  placeholder="e.g. Witness 360-degree Himalayan vistas from 12,500 ft amid snow."
+                  placeholder="e.g. Stand atop the legendary 1,800 ft concave cliff overlooking Konkan valley clouds."
                   className="w-full bg-stone-50 border border-stone-200 rounded-xl p-2.5"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block font-bold text-stone-600 uppercase mb-1">Destination Region</label>
+                  <label className="block font-bold text-stone-600 uppercase mb-1">Destination Region (Maharashtra)</label>
                   <input
                     type="text"
                     required
                     value={formData.destination}
                     onChange={(e) => handleInputChange('destination', e.target.value)}
-                    placeholder="e.g. Sankri, Uttarakhand"
+                    placeholder="e.g. Ahmednagar / Pune / Igatpuri / Raigad"
                     className="w-full bg-stone-50 border border-stone-200 rounded-xl p-2.5"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold text-stone-600 uppercase mb-1">State</label>
+                  <label className="block font-bold text-stone-600 uppercase mb-1">State (Platform Restricted)</label>
                   <input
                     type="text"
-                    required
-                    value={formData.state}
-                    onChange={(e) => handleInputChange('state', e.target.value)}
-                    placeholder="Uttarakhand / Himachal"
-                    className="w-full bg-stone-50 border border-stone-200 rounded-xl p-2.5"
+                    readOnly
+                    value="Maharashtra"
+                    className="w-full bg-stone-100 border border-stone-200 rounded-xl p-2.5 font-semibold text-stone-600 cursor-not-allowed"
                   />
                 </div>
 
@@ -414,7 +412,7 @@ const AdminTrekEditorPage = () => {
                   type="text"
                   value={formData.pickupDropLocation}
                   onChange={(e) => handleInputChange('pickupDropLocation', e.target.value)}
-                  placeholder="e.g. Dehradun Railway Station (6:30 AM)"
+                  placeholder="e.g. Pune (FC Road & Wakad) | Mumbai (Dadar & Thane)"
                   className="w-full bg-stone-50 border border-stone-200 rounded-xl p-2.5"
                 />
               </div>

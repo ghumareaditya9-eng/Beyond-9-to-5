@@ -1,40 +1,40 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mountain, Compass, Snowflake, Flame, ArrowUpRight } from 'lucide-react';
+import { Mountain, Compass, Shield, Flame, ArrowUpRight, Waves } from 'lucide-react';
 
 const AdventureCategories = () => {
   const categories = [
     {
-      title: 'Winter Snow Summits',
-      subtitle: 'Frozen lakes & 360° snow panoramas',
+      title: 'Historic Sahyadri Forts',
+      subtitle: 'Ancient stone ramparts & Maratha history',
+      image: 'https://images.unsplash.com/photo-1626014303757-6466336e890a?auto=format&fit=crop&w=600&q=80',
+      icon: Shield,
+      link: '/treks?search=Fort',
+      count: 'Harishchandragad, Torna, Rajmachi'
+    },
+    {
+      title: 'Highest Peaks & Night Summits',
+      subtitle: 'Climb under stars for breathtaking sunrises',
       image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80',
-      icon: Snowflake,
-      link: '/treks?difficulty=Moderate',
-      count: 'Kedarkantha, Brahmatal'
-    },
-    {
-      title: 'Crossover Himalayan Passes',
-      subtitle: 'Cross between valleys at 14,000+ ft',
-      image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80',
       icon: Mountain,
-      link: '/treks?durationDays=short',
-      count: 'Hampta Pass, Chandratal'
+      link: '/treks?difficulty=Moderate',
+      count: 'Kalsubai (5,400 ft), Kokankada'
     },
     {
-      title: 'Weekend Parvati Escapes',
-      subtitle: 'Hot sulfur springs & acoustic bonfires',
+      title: 'Secret Waterfalls & Canyons',
+      subtitle: 'Turquoise plunge lagoons & canyon descents',
       image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=80',
+      icon: Waves,
+      link: '/treks?search=Waterfall',
+      count: 'Devkund Waterfall, Sandhan Valley'
+    },
+    {
+      title: 'Overnight Plateau Camping',
+      subtitle: 'Bonfires, acoustic music & starry skies',
+      image: 'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=600&q=80',
       icon: Flame,
       link: '/treks?durationDays=weekend',
-      count: 'Kasol, Kheerganga, Tosh'
-    },
-    {
-      title: 'Scenic Ridge & Valley Trails',
-      subtitle: 'Centuries-old wooden Himalayan hamlets',
-      image: 'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=600&q=80',
-      icon: Compass,
-      link: '/treks?durationDays=weekend',
-      count: 'Triund, Har Ki Dun'
+      count: 'Rajmachi Plateau, Samrad Canyon'
     }
   ];
 
@@ -43,13 +43,13 @@ const AdventureCategories = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <span className="text-forest-700 font-bold text-xs uppercase tracking-wider block mb-2">
-            Diverse Terrains & Formats
+            Discover the Sahyadris
           </span>
           <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-forest-950">
-            Our Adventure Experiences
+            Maharashtra Adventure Experiences
           </h2>
           <p className="text-stone-600 text-sm mt-2">
-            Whether you have only a 3-day weekend or a full week of hard-earned vacation, we have the ideal expedition.
+            Handcrafted for working professionals in Pune and Mumbai looking for an authentic weekend mountain escape.
           </p>
         </div>
 

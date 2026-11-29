@@ -46,6 +46,8 @@ const trekSchema = new mongoose.Schema({
   state: {
     type: String,
     required: true,
+    default: 'Maharashtra',
+    enum: ['Maharashtra']
   },
   difficulty: {
     type: String,

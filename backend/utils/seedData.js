@@ -6,621 +6,605 @@ const Booking = require('../models/Booking');
 
 const seedDatabase = async () => {
   try {
-    const trekCount = await Trek.countDocuments();
-    if (trekCount > 0) {
-      console.log('[Seed] Database already contains treks. Skipping initial seed.');
+    // Check if any non-Maharashtra treks exist, or if we need to enforce clean Maharashtra seed
+    const nonMaharashtraCount = await Trek.countDocuments({ state: { $ne: 'Maharashtra' } });
+    const totalTrekCount = await Trek.countDocuments();
+
+    if (totalTrekCount > 0 && nonMaharashtraCount === 0) {
+      console.log('[Seed] Maharashtra treks are already populated. Skipping re-seed.');
       return;
     }
 
-    console.log('[Seed] Seeding database with authentic BEYOND 9 TO 5 adventure data...');
+    console.log('[Seed] Purging old non-Maharashtra data and seeding authentic BEYOND 9 TO 5 Maharashtra adventures...');
 
-    // 1. Seed Admin & Test Users
-    await User.deleteMany({});
-    const adminUser = await User.create({
-      name: 'Aditya (Beyond 9 to 5 Admin)',
-      email: 'admin@beyond9to5.com',
-      password: 'AdminPassword123!',
-      role: 'admin',
-      phone: '+91 98765 43210',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'
-    });
+    // 1. Clean existing non-Maharashtra treks
+    await Trek.deleteMany({});
+    await Booking.deleteMany({});
+    await Gallery.deleteMany({});
+    await Testimonial.deleteMany({});
 
-    const demoUser = await User.create({
-      name: 'Rohan Sharma',
-      email: 'rohan@example.com',
-      password: 'UserPassword123!',
-      role: 'user',
-      phone: '+91 98123 45678',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-      emergencyContact: {
-        name: 'Sunita Sharma',
-        phone: '+91 98123 45679',
-        relation: 'Mother'
-      }
-    });
+    // 2. Seed Admin & Test Users
+    let adminUser = await User.findOne({ email: 'admin@beyond9to5.com' });
+    if (!adminUser) {
+      adminUser = await User.create({
+        name: 'Aditya (Beyond 9 to 5 Admin)',
+        email: 'admin@beyond9to5.com',
+        password: 'AdminPassword123!',
+        role: 'admin',
+        phone: '+91 98765 43210',
+        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'
+      });
+    }
 
-    console.log('[Seed] Created default users: admin@beyond9to5.com & rohan@example.com');
+    let demoUser = await User.findOne({ email: 'rohan@example.com' });
+    if (!demoUser) {
+      demoUser = await User.create({
+        name: 'Rohan Sharma',
+        email: 'rohan@example.com',
+        password: 'UserPassword123!',
+        role: 'user',
+        phone: '+91 98123 45678',
+        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+        emergencyContact: {
+          name: 'Sunita Sharma',
+          phone: '+91 98123 45679',
+          relation: 'Mother'
+        }
+      });
+    }
 
-    // 2. Authentic Himalayan & Weekend Treks
-    const treks = [
+    // 3. Authentic BEYOND 9 TO 5 Maharashtra Trekking & Adventure Plans
+    const maharashtraTreks = [
       {
-        title: 'Kedarkantha Winter Snow Trek',
-        slug: 'kedarkantha-winter-snow-trek',
-        tagline: 'Witness 360-degree Himalayan vistas from 12,500 ft amid knee-deep snow.',
-        destination: 'Sankri, Uttarakhand',
-        state: 'Uttarakhand',
-        difficulty: 'Easy to Moderate',
-        durationDays: 5,
-        durationNights: 4,
-        price: 8499,
-        originalPrice: 11999,
-        altitude: '12,500 ft / 3,810 m',
-        trekDistance: '20 km',
-        bestSeason: 'December to April',
-        maxGroupSize: 18,
-        ageLimit: '10 - 55 years',
-        pickupDropLocation: 'Dehradun Railway Station (6:30 AM)',
+        title: 'Harishchandragad & Kokankada Cliff Trek',
+        slug: 'harishchandragad-kokankada-cliff-trek',
+        tagline: 'Stand on the edge of the concave Kokankada cliff and witness the iconic Sahyadri sunset.',
+        destination: 'Ahmednagar Region, Maharashtra',
+        state: 'Maharashtra',
+        difficulty: 'Moderate',
+        durationDays: 2,
+        durationNights: 1,
+        price: 2199,
+        originalPrice: 2899,
+        altitude: '4,670 ft / 1,424 m',
+        trekDistance: '16 km',
+        bestSeason: 'June to February',
+        maxGroupSize: 25,
+        ageLimit: '12 - 50 years',
+        pickupDropLocation: 'Pune: FC Road (10:00 PM) | Mumbai: Dadar / Thane (9:30 PM)',
         images: [
+          'https://images.unsplash.com/photo-1626014303757-6466336e890a?auto=format&fit=crop&w=1200&q=80',
           'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
-          'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80',
-          'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80',
-          'https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1200&q=80'
+          'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1200&q=80'
         ],
-        overview: 'Kedarkantha is celebrated as India’s finest winter summit trek. Starting from the quaint pine-scented village of Sankri, this trail leads through enchanting dense oak and pine forests, frozen alpine lakes (Juda Ka Talab), and leads to a dramatic triangular summit offering panorama of Swargarohini, Bandarpoonch, and Black Peak.',
+        overview: 'Harishchandragad is the crown jewel of Maharashtra fort treks. Famed for its prehistoric caves, the ancient Shiva linga standing inside waist-deep icy mountain water at Kedareshwar Cave, and the breathtaking semicircular concave cliff of Kokankada. Perfect for weekend corporate warriors seeking raw Sahyadri cliff sunsets and rustic village meals.',
         highlights: [
-          'Knee-deep snow trails and frozen Juda Ka Talab lake campsite',
-          'Magnificent 360-degree panorama of Himalayan snow peaks',
-          'Thrilling summit push under starry skies for an unforgettable sunrise',
-          'Warm bonfire evenings and piping hot pahadi meals in sub-zero camps'
+          'The jaw-dropping 1,800 ft vertical drop and concave overhang of Kokankada cliff',
+          'Ancient Kedareshwar Cave with its massive Shiva Lingam submerged in glacial spring water',
+          'Warm campsite bonfire under thousands of Sahyadri stars atop the plateau',
+          'Authentic local Maharashtrian Pithla Bhakri and hot Thecha cooked by local villagers'
         ],
         itinerary: [
           {
             day: 1,
-            title: 'Drive from Dehradun to Sankri Basecamp',
-            description: 'Scenic 210 km drive along the Yamuna and Tons rivers passing Mussoorie, Nainbagh, and Mori. Arrive at Sankri village by evening. Trek briefing, gear check, and overnight in homestay/guest house.',
-            distance: '210 km drive (8-9 hrs)',
-            altitude: '6,400 ft',
-            stay: 'Alpine Guest House / Homestay',
-            meals: 'Evening Snacks, Dinner'
+            title: 'Friday Night Departure from Pune & Mumbai',
+            description: 'Board our private sanitized bus from designated pickup points in Pune (FC Road, Wakad) and Mumbai (Dadar, Thane, Kalyan). Overnight journey to base village Khireshwar/Pachnai with travel games and icebreakers.',
+            distance: '160 km bus journey',
+            altitude: '2,100 ft Base',
+            stay: 'Non-AC Private Mini-Bus',
+            meals: 'Snack box'
           },
           {
             day: 2,
-            title: 'Sankri to Juda Ka Talab (Frozen Alpine Lake)',
-            description: 'Commence trek through dense maple, pine, and oak forests. Walk along gently gurgling streams and pristine snowy clearings to reach the enchanted Juda Ka Talab campsite.',
-            distance: '4 km trek (4-5 hrs)',
-            altitude: '9,100 ft',
-            stay: 'All-weather 4-season Tents',
-            meals: 'Breakfast, Hot Lunch, Evening Tea, Dinner'
+            title: 'Ascend to Plateau, Caves & Sunset at Kokankada',
+            description: 'Arrive at base village early morning. Refresh, enjoy hot Poha and chai. Begin ascent through the scenic Pachnai trail. Reach Harishchandreshwar temple complex by afternoon. Evening hike to Kokankada for a breathtaking sunset.',
+            distance: '8 km trek (4-5 hrs)',
+            altitude: '4,670 ft Top',
+            stay: 'Dome Tents on Kokankada Plateau',
+            meals: 'Breakfast, Village Lunch, Evening Tea, Traditional Dinner'
           },
           {
             day: 3,
-            title: 'Juda Ka Talab to Kedarkantha Base Camp',
-            description: 'Ascend further above tree-line into open alpine meadows blanketed with glistening white snow. Enjoy breathtaking views of Bandarpoonch and Ranglana ranges.',
-            distance: '3.5 km trek (3 hrs)',
-            altitude: '10,600 ft',
-            stay: 'Alpine Tents',
-            meals: 'Breakfast, Hot Lunch, Evening Tea, Dinner'
-          },
-          {
-            day: 4,
-            title: 'Summit Push (12,500 ft) & Descent to Hargaon Campsite',
-            description: 'Early 3:30 AM alpine start for the summit ridge. Watch the golden Himalayan sunrise bathe hundreds of peaks. Celebrate at the Shiva Trishul summit before descending safely.',
-            distance: '6 km trek (7-8 hrs)',
-            altitude: '12,500 ft Summit -> 8,900 ft Camp',
-            stay: 'Alpine Tents',
-            meals: 'Early Morning Snack, Summit Pack, Hot Lunch, Dinner'
-          },
-          {
-            day: 5,
-            title: 'Hargaon to Sankri and Drive Back to Dehradun',
-            description: 'Gentle morning descent through pine forests back to Sankri. Board transportation for return drive to Dehradun railway station, reaching by 7:30 PM with memories for a lifetime.',
-            distance: '6 km trek + 210 km drive',
-            altitude: '6,400 ft -> 2,100 ft',
-            stay: 'N/A (Tour concludes)',
-            meals: 'Breakfast'
+            title: 'Taramati Peak Sunrise & Descent to Base',
+            description: 'Early morning hike to Taramati Peak (highest point of the fort) for sunrise over the Sahyadri ranges. Descend to base village for a hearty local lunch and board the return bus to Pune and Mumbai, arriving by 8:00 PM Sunday.',
+            distance: '8 km descent (3 hrs)',
+            altitude: '4,670 ft -> 2,100 ft',
+            stay: 'N/A',
+            meals: 'Breakfast, Maharashtrian Lunch'
           }
         ],
         inclusions: [
-          'Dehradun to Sankri and return transport in tempo traveler / Bolero',
-          'Certified Mountaineering Trek Leader (NIM/HMI certified) & local guides',
-          '4-Season dome tents, sleeping bags (-10°C rated), and fleece liners',
-          'Microspikes / crampons and gaiters for snow walking',
-          'All nutritious vegetarian meals from Day 1 dinner to Day 5 breakfast',
-          'Forest department entry permits, camping fees, and environment cess',
-          'First-aid medical kit, pulse oximeter, and emergency oxygen cylinder'
+          'Travel from Pune / Mumbai and back in private chartered bus',
+          'Tent stay on twin/triple sharing on the plateau',
+          'All meals (2 Breakfasts, 2 Lunches, 1 Dinner, Evening Tea)',
+          'First aid medical kit and certified Beyond 9 to 5 trek leaders',
+          'Forest department entry charges and local guide expertise'
         ],
         exclusions: [
-          'Personal trekking gear (backpack, shoes, thermals, jackets)',
-          'Personal porter/mule charges for offloading backpack (optional)',
-          'Travel insurance or medical evacuation costs',
-          'Any meals during road journeys on Day 1 and Day 5'
+          'Personal water bottles and personal snack purchases',
+          'Any emergency evacuation or personal porter charges'
         ],
         thingsToCarry: [
           {
-            category: 'Clothing & Layers',
-            items: ['Waterproof trekking shoes with deep lugs', 'Down jacket (-5°C rated)', '2 quick-dry trek pants', '3 thermal inner sets', 'Woolen cap and balaclava', 'Waterproof fleece gloves']
+            category: 'Footwear & Clothes',
+            items: ['Trekking shoes with solid grip', '2 sets of quick-dry trekking t-shirts and track pants', 'Light jacket / fleece for cool plateau breeze', 'Extra socks and rain poncho']
           },
           {
-            category: 'Gear & Accessories',
-            items: ['50-60L rucksack with rain cover', 'Headlamp / torch with extra batteries', '2 water bottles (1L insulated thermos)', 'UV protection sunglasses (Category 3/4)', 'Trekking pole with snow basket']
-          },
-          {
-            category: 'Toiletries & Medical',
-            items: ['SPF 50+ Sunscreen & Lip balm', 'Quick dry towel and wet wipes', 'Personal medication and Diamox (altitude)', 'Hand sanitizer and basic toiletries']
+            category: 'Accessories & Essentials',
+            items: ['Torch / Headlamp with extra batteries (mandatory)', '2 Liters refillable water bottle', 'Electrolytes / Glucon-D & energy bars', 'Personal medication kit']
           }
         ],
         importantInstructions: [
-          'Smoking and alcohol consumption strictly prohibited on the trail',
-          'Maintain Leave No Trace (LNT) principles — bring all non-biodegradable waste back',
-          'Strictly follow the instructions of the Trek Leader during the summit push'
+          'Strictly no alcohol or smoking allowed during the trek or at the campsite',
+          'Follow the instructions of the Beyond 9 to 5 trek leaders on the cliff edge'
         ],
-        cancellationPolicy: '100% refund or free date rescheduling up to 15 days before trek. 50% refund between 7-14 days. Non-refundable within 7 days of departure.',
+        cancellationPolicy: '100% refund up to 72 hours before the departure time. 50% refund within 24-72 hours. No refund within 24 hours.',
         batches: [
-          { batchId: 'KK-2026-DEC-01', startDate: new Date('2026-12-18'), endDate: new Date('2026-12-22'), totalSlots: 18, bookedSlots: 12, status: 'filling_fast' },
-          { batchId: 'KK-2026-DEC-02', startDate: new Date('2026-12-24'), endDate: new Date('2026-12-28'), totalSlots: 20, bookedSlots: 19, status: 'filling_fast' },
-          { batchId: 'KK-2026-DEC-03', startDate: new Date('2026-12-30'), endDate: new Date('2027-01-03'), totalSlots: 20, bookedSlots: 20, status: 'sold_out' },
-          { batchId: 'KK-2027-JAN-01', startDate: new Date('2027-01-08'), endDate: new Date('2027-01-12'), totalSlots: 18, bookedSlots: 6, status: 'available' },
-          { batchId: 'KK-2027-JAN-02', startDate: new Date('2027-01-15'), endDate: new Date('2027-01-19'), totalSlots: 18, bookedSlots: 4, status: 'available' }
+          { batchId: 'HCG-MH-DEC-01', startDate: new Date('2026-12-12'), endDate: new Date('2026-12-13'), totalSlots: 25, bookedSlots: 18, status: 'filling_fast' },
+          { batchId: 'HCG-MH-DEC-02', startDate: new Date('2026-12-19'), endDate: new Date('2026-12-20'), totalSlots: 25, bookedSlots: 21, status: 'filling_fast' },
+          { batchId: 'HCG-MH-DEC-03', startDate: new Date('2026-12-26'), endDate: new Date('2026-12-27'), totalSlots: 25, bookedSlots: 25, status: 'sold_out' },
+          { batchId: 'HCG-MH-JAN-01', startDate: new Date('2027-01-09'), endDate: new Date('2027-01-10'), totalSlots: 25, bookedSlots: 9, status: 'available' }
         ],
         isFeatured: true,
         isPopular: true,
         rating: 4.95,
-        totalReviews: 86
+        totalReviews: 124
       },
       {
-        title: 'Hampta Pass & Chandratal Lake Expedition',
-        slug: 'hampta-pass-chandratal-lake',
-        tagline: 'The dramatic crossover trek from lush green Kullu valleys into the barren deserts of Spiti.',
-        destination: 'Manali, Himachal Pradesh',
-        state: 'Himachal Pradesh',
+        title: 'Kalsubai Peak – Highest Peak of Maharashtra',
+        slug: 'kalsubai-peak-highest-point-maharashtra',
+        tagline: 'Conquer the Everest of Maharashtra at 5,400 ft on an exhilarating sunrise night trek.',
+        destination: 'Igatpuri / Nashik Region, Maharashtra',
+        state: 'Maharashtra',
         difficulty: 'Moderate',
-        durationDays: 5,
-        durationNights: 4,
-        price: 9999,
-        originalPrice: 13500,
-        altitude: '14,065 ft / 4,287 m',
-        trekDistance: '28 km',
-        bestSeason: 'June to September',
-        maxGroupSize: 16,
-        ageLimit: '12 - 50 years',
-        pickupDropLocation: 'Manali Mall Road / Government Bus Stand (8:00 AM)',
+        durationDays: 1,
+        durationNights: 1,
+        price: 1399,
+        originalPrice: 1899,
+        altitude: '5,400 ft / 1,646 m',
+        trekDistance: '12 km',
+        bestSeason: 'All Year Round (Night Treks in Winter / Summer)',
+        maxGroupSize: 30,
+        ageLimit: '10 - 55 years',
+        pickupDropLocation: 'Mumbai: Dadar, Thane, Kalyan | Pune: FC Road, Nashik Phata',
         images: [
-          'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80',
           'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
-          'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1200&q=80',
-          'https://images.unsplash.com/photo-1527004013197-933c4bb611b3?auto=format&fit=crop&w=1200&q=80'
+          'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80',
+          'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1200&q=80'
         ],
-        overview: 'Hampta Pass is renowned as the ultimate crossover trek in the Himalayas. In just 5 days, the landscape transforms shockingly from the emerald pine forests, gushing rivers, and wildflowers of Kullu into the stark, lunar amphitheater of Lahaul and Spiti valley, culminating at the mystical crescent-shaped Chandratal Lake.',
+        overview: 'Standing tall at 5,400 feet, Kalsubai is the undisputed highest peak in Maharashtra. Our weekend sunrise night trek allows working professionals to leave the city on Saturday night, trek under a blanket of stars with well-secured steel ladder sections, and stand atop the pinnacle of Maharashtra as the crimson sun rises over the Bhandardara reservoir.',
         highlights: [
-          'Dramatic shift in geography from lush green meadows to arid Spiti mountain desert',
-          'Thrilling river crossings linked by human chains under expert guidance',
-          'High altitude pass crossing at 14,065 ft with close-up views of Mount Indrasan',
-          'Camping near the turquoise sacred waters of Chandratal (Moon Lake)'
+          'Standing on the highest geographical point in Maharashtra (5,400 ft)',
+          'Magical golden hour sunrise over Arthur Lake and surrounding Sahyadri peaks',
+          'Exciting iron ladder sections bolted into vertical rock faces for safe climbing',
+          'The tiny temple of Kalsubai Devi situated on the topmost summit ridge'
         ],
         itinerary: [
           {
             day: 1,
-            title: 'Drive from Manali to Jobra & Trek to Chika',
-            description: 'Short drive through 42 hairpin bends to Jobra dam. Trek through scented pine forests and cross wooden bridges across the Rani River to the lush green boulder campsite of Chika.',
-            distance: '2 hrs drive + 3 km trek (2-3 hrs)',
-            altitude: '10,100 ft',
-            stay: 'Riverside Tents',
-            meals: 'Hot Lunch, Evening Tea, Dinner'
+            title: 'Saturday Night Pickup & Midnight Basecamp Arrival',
+            description: 'Board the Beyond 9 to 5 private bus from Mumbai and Pune. Reach Bari village by 2:30 AM. Welcome briefing, gear inspection, distribution of energy bars, and commencement of the night trek.',
+            distance: '150 km drive',
+            altitude: '2,400 ft Base (Bari Village)',
+            stay: 'Night Trek under stars',
+            meals: 'Snack pack'
           },
           {
             day: 2,
-            title: 'Chika to Balu Ka Ghera',
-            description: 'Trek along the river bed with dramatic waterfalls tumbling down rock faces. Experience an exciting icy stream crossing before setting camp on the soft sandy flats of Balu Ka Ghera.',
-            distance: '8 km trek (5-6 hrs)',
-            altitude: '11,900 ft',
-            stay: 'Alpine Tents',
-            meals: 'Breakfast, Packed Lunch, Evening Tea, Dinner'
-          },
-          {
-            day: 3,
-            title: 'Balu Ka Ghera to Hampta Pass (14,065 ft) and Descent to Shea Goru',
-            description: 'The big pass-crossing day. Moderate ascent over scree and snow patches to reach Hampta Pass. Marvel at Mount Indrasan and Deotibba before descending to Shea Goru.',
-            distance: '9 km trek (7-8 hrs)',
-            altitude: '14,065 ft Pass -> 12,900 ft Camp',
-            stay: 'Alpine Tents in Shea Goru',
-            meals: 'Breakfast, Packed Lunch, Hot Dinner'
-          },
-          {
-            day: 4,
-            title: 'Shea Goru to Chatru & Excursion to Chandratal Lake',
-            description: 'Morning icy river crossing at Shea Goru, followed by descent to Chatru in Spiti. Board 4x4 vehicles for an excursion to the world-famous Chandratal Lake.',
-            distance: '5 km trek + 70 km drive to Chandratal',
-            altitude: '14,100 ft (Chandratal)',
-            stay: 'Chatru Campsite',
-            meals: 'Breakfast, Lunch, Dinner'
-          },
-          {
-            day: 5,
-            title: 'Drive from Chatru to Manali via Atal Tunnel',
-            description: 'Scenic drive through the Spiti canyon, ascending Gramphu and crossing the iconic Atal Tunnel back into Manali by 3:00 PM.',
-            distance: '80 km drive (4-5 hrs)',
-            altitude: '6,700 ft (Manali)',
+            title: 'Ladder Sections, Summit Sunrise & Sunday Afternoon Return',
+            description: 'Navigate the four sturdy ladder sections. Reach the temple peak by 5:45 AM. Witness the awe-inspiring sunrise. Descend to Bari village for an unlimited authentic Maharashtrian breakfast and lunch. Return to Pune and Mumbai by 6:00 PM Sunday.',
+            distance: '12 km round-trip hike (6 hrs)',
+            altitude: '5,400 ft Summit -> Base',
             stay: 'N/A',
-            meals: 'Breakfast'
+            meals: 'Morning Tea, Hot Breakfast, Traditional Village Lunch'
           }
         ],
         inclusions: [
-          'Transport from Manali to Jobra and Chatru/Chandratal back to Manali',
-          'Certified Mountaineering Guide and wilderness safety support',
-          'High altitude tents, insulated sleeping mats, and sub-zero sleeping bags',
-          'All meals on the trail (nutritious vegetarian fare)',
-          'Forest permits, Chandratal green cess, and camping charges'
+          'Round-trip travel from Mumbai / Pune in comfortable private bus',
+          'Morning hot breakfast and traditional Maharashtrian lunch at base village',
+          'Certified Beyond 9 to 5 trek leaders & first-aid responders',
+          'Forest permits and local village coordination'
         ],
-        exclusions: ['Personal porter/mule expenses', 'Personal clothing & trekking boots', 'Emergency vehicle hire in case of evacuation'],
+        exclusions: ['Personal expenses and packaged water'],
         thingsToCarry: [
-          { category: 'Footwear', items: ['Sturdy waterproof trekking boots', '3 pairs of merino wool trek socks', 'Camp sandals/floaters'] },
-          { category: 'Warm Wear', items: ['Thermal top and bottom', 'Fleece jacket', 'Windproof/waterproof hard-shell jacket'] },
-          { category: 'Accessories', items: ['UV 400 sunglasses', 'Headlamp with extra batteries', 'Personal medical pouch'] }
+          { category: 'Trek Essentials', items: ['Sturdy shoes with good rubber traction', 'Torch / Headlamp with extra batteries', '2 liters of drinking water', 'Warm jacket for chilly summit wind'] }
         ],
-        importantInstructions: ['River crossing requires following the guide in linked formation', 'High altitude acclimatization breaks are mandatory'],
-        cancellationPolicy: 'Free cancellation up to 15 days prior. 50% refund 7-14 days prior. Non refundable within 7 days.',
+        importantInstructions: ['Climb ladder sections one person at a time with three points of contact'],
+        cancellationPolicy: 'Free date reschedule or 100% refund up to 48 hours prior to departure.',
         batches: [
-          { batchId: 'HP-2027-JUN-01', startDate: new Date('2027-06-12'), endDate: new Date('2027-06-16'), totalSlots: 16, bookedSlots: 9, status: 'available' },
-          { batchId: 'HP-2027-JUN-02', startDate: new Date('2027-06-19'), endDate: new Date('2027-06-23'), totalSlots: 16, bookedSlots: 14, status: 'filling_fast' },
-          { batchId: 'HP-2027-JUL-01', startDate: new Date('2027-07-03'), endDate: new Date('2027-07-07'), totalSlots: 16, bookedSlots: 5, status: 'available' },
-          { batchId: 'HP-2027-JUL-02', startDate: new Date('2027-07-17'), endDate: new Date('2027-07-21'), totalSlots: 16, bookedSlots: 2, status: 'available' }
+          { batchId: 'KAL-MH-DEC-01', startDate: new Date('2026-12-13'), endDate: new Date('2026-12-14'), totalSlots: 30, bookedSlots: 24, status: 'filling_fast' },
+          { batchId: 'KAL-MH-DEC-02', startDate: new Date('2026-12-20'), endDate: new Date('2026-12-21'), totalSlots: 30, bookedSlots: 28, status: 'filling_fast' },
+          { batchId: 'KAL-MH-DEC-03', startDate: new Date('2026-12-27'), endDate: new Date('2026-12-28'), totalSlots: 30, bookedSlots: 30, status: 'sold_out' },
+          { batchId: 'KAL-MH-JAN-01', startDate: new Date('2027-01-03'), endDate: new Date('2027-01-04'), totalSlots: 30, bookedSlots: 11, status: 'available' }
         ],
         isFeatured: true,
         isPopular: true,
-        rating: 4.92,
-        totalReviews: 64
+        rating: 4.96,
+        totalReviews: 148
       },
       {
-        title: 'Kasol, Kheerganga & Tosh Weekend Escape',
-        slug: 'kasol-kheerganga-tosh-weekend-escape',
-        tagline: 'Natural hot sulfur springs, cafe hopping in mini-Israel, and starry night camping in Parvati Valley.',
-        destination: 'Parvati Valley, Himachal Pradesh',
-        state: 'Himachal Pradesh',
+        title: 'Devkund Secret Waterfall Trail Trek',
+        slug: 'devkund-secret-waterfall-trail-trek',
+        tagline: 'Deep jungle trail leading to the mystical turquoise plunge pool hidden inside Tamhini Ghat.',
+        destination: 'Raigad Region, Maharashtra',
+        state: 'Maharashtra',
         difficulty: 'Easy',
-        durationDays: 3,
-        durationNights: 2,
-        price: 5499,
-        originalPrice: 7999,
-        altitude: '9,700 ft / 2,960 m',
-        trekDistance: '14 km',
-        bestSeason: 'All Year Round',
-        maxGroupSize: 22,
-        ageLimit: '16 - 45 years',
-        pickupDropLocation: 'Kasol Market / Bhuntar Airport (9:00 AM)',
+        durationDays: 1,
+        durationNights: 0,
+        price: 1299,
+        originalPrice: 1699,
+        altitude: '2,100 ft',
+        trekDistance: '10 km',
+        bestSeason: 'July to February',
+        maxGroupSize: 25,
+        ageLimit: '8 - 50 years',
+        pickupDropLocation: 'Pune: Swargate, Chandani Chowk | Mumbai: Dadar, Vashi, Panvel',
         images: [
           'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80',
           'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
-          'https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1200&q=80'
+          'https://images.unsplash.com/photo-1527004013197-933c4bb611b3?auto=format&fit=crop&w=1200&q=80'
         ],
-        overview: 'Specifically designed for working professionals needing an authentic weekend reset away from the corporate desk. Immerse in the vibrant cafe culture of Kasol, hike through pine forests and gushing waterfalls of Barshaini and Nakthan, and soak your tired muscles in the natural hot sulfur springs atop the mystical Kheerganga meadow.',
+        overview: 'Devkund is revered as the bathing pond of the Gods. Tucked away deep in the dense forests of the Tamhini wildlife sanctuary near Bhira dam, this flat, scenic trail meanders along crystal-clear forest streams, crosses open grasslands, and opens into a colossal amphitheater of vertical rock cliffs where a roaring 200 ft waterfall plunges into a turquoise natural lagoon.',
         highlights: [
-          'Relax in the natural therapeutic hot springs of Parvati Kund at Kheerganga',
-          'Acoustic music jam and bonfire under millions of glittering stars',
-          'Cafe hopping in Kasol & traditional wooden village walk in Tosh',
-          'Ideal Friday-night to Monday-morning corporate weekend reset'
+          'The breathtaking natural turquoise lagoon nestled beneath sheer Sahyadri cliffs',
+          'Gentle river crossings and dense forest walking inside Tamhini sanctuary',
+          'Flattish trail suitable for beginners, working professionals, and photography lovers',
+          'Delicious local Bhira village home-cooked lunch with hot Solkadhi and Bhakri'
         ],
         itinerary: [
           {
             day: 1,
-            title: 'Arrive in Kasol, Chalal Nature Walk & Cafe Trail',
-            description: 'Check into riverside luxury camp in Kasol. Stroll across the suspension bridge over Parvati River to Chalal village. Evening cafe exploration and group icebreaking session.',
-            distance: '3 km nature walk',
-            altitude: '5,180 ft',
-            stay: 'Riverside Swiss Tents in Kasol',
-            meals: 'Evening Snacks, Dinner'
-          },
-          {
-            day: 2,
-            title: 'Drive to Barshaini & Trek to Kheerganga Summit',
-            description: 'Scenic 1-hour drive to Barshaini. Trek past Rudra Nag waterfall and apple orchards to the Kheerganga summit. Take a dip in the natural hot spring pool overlooking snow peaks.',
-            distance: '12 km trek (5-6 hrs)',
-            altitude: '9,700 ft',
-            stay: 'Dome Tents at Kheerganga Top',
-            meals: 'Breakfast, Packed Lunch, Hot Dinner'
-          },
-          {
-            day: 3,
-            title: 'Descend to Barshaini, Tosh Village & Departure',
-            description: 'Catch the golden morning sunrise over Parvati Valley. Descend to Barshaini, take a short cab to Tosh village for wood-fired pizzas, and depart back toward Delhi/Chandigarh.',
-            distance: '12 km descent (3-4 hrs)',
-            altitude: '9,700 ft -> 5,180 ft',
-            stay: 'N/A',
-            meals: 'Breakfast'
+            title: 'Early Sunday Morning Departure & Jungle Hike to Devkund',
+            description: 'Departure at 5:00 AM from Pune and Mumbai in private AC bus. Arrive at Bhira village by 8:30 AM for hot breakfast. Trek through dense forest and stream crossings to reach Devkund Waterfall lagoon by 11:30 AM. Spend time soaking in the misty serenity, return to base for hot lunch, and back to the city by 8:00 PM.',
+            distance: '10 km flat jungle hike',
+            altitude: '2,100 ft',
+            stay: 'N/A (Single day return)',
+            meals: 'Breakfast, Tea, Authentic Village Lunch'
           }
         ],
         inclusions: [
-          '2 Nights accommodation (1 night Kasol swiss tents, 1 night Kheerganga tents)',
-          'All vegetarian meals from Day 1 dinner to Day 3 breakfast',
-          'Experienced Beyond 9 to 5 trek leaders & local Parvati guide',
-          'Bonfire night with acoustic music jam',
-          'Entry fees and local trekking permits'
+          'Private bus travel from Pune / Mumbai and back',
+          'Breakfast, Evening snacks, and Unlimited village buffet lunch',
+          'Devkund wildlife entry permits and forest guide fee',
+          'First aid support & Beyond 9 to 5 certified trek marshal'
         ],
-        exclusions: ['Meals during travel to/from Kasol', 'Personal expenses & cafe bills', 'Mule/porter charges'],
+        exclusions: ['Personal swimming gear, life jacket rental if requested by forest guards'],
         thingsToCarry: [
-          { category: 'Essentials', items: ['Comfortable trekking shoes', 'Quick-dry towel & swimwear for hot spring', 'Warm jacket and beanie', 'Power bank & water bottle'] }
+          { category: 'Day Pack Items', items: ['Extra set of clothes and towel', 'Comfortable walking shoes with grip', 'Rain poncho / umbrella (during monsoon)', 'Water bottle and waterproof phone pouch'] }
         ],
-        importantInstructions: ['Respect local village traditions in Nakthan and Tosh', 'Keep Parvati Valley clean — zero plastic littering'],
-        cancellationPolicy: 'Free cancellation up to 7 days before departure. 50% refund between 3-6 days.',
+        importantInstructions: ['Swimming into deep warning zones is strictly prohibited by forest department'],
+        cancellationPolicy: '100% refund up to 48 hours before trip date.',
         batches: [
-          { batchId: 'KG-2026-DEC-01', startDate: new Date('2026-12-11'), endDate: new Date('2026-12-13'), totalSlots: 22, bookedSlots: 18, status: 'filling_fast' },
-          { batchId: 'KG-2026-DEC-02', startDate: new Date('2026-12-18'), endDate: new Date('2026-12-20'), totalSlots: 22, bookedSlots: 10, status: 'available' },
-          { batchId: 'KG-2026-DEC-03', startDate: new Date('2026-12-25'), endDate: new Date('2026-12-27'), totalSlots: 25, bookedSlots: 25, status: 'sold_out' },
-          { batchId: 'KG-2027-JAN-01', startDate: new Date('2027-01-08'), endDate: new Date('2027-01-10'), totalSlots: 22, bookedSlots: 8, status: 'available' }
+          { batchId: 'DEV-MH-DEC-01', startDate: new Date('2026-12-14'), endDate: new Date('2026-12-14'), totalSlots: 25, bookedSlots: 20, status: 'filling_fast' },
+          { batchId: 'DEV-MH-DEC-02', startDate: new Date('2026-12-21'), endDate: new Date('2026-12-21'), totalSlots: 25, bookedSlots: 14, status: 'available' },
+          { batchId: 'DEV-MH-DEC-03', startDate: new Date('2026-12-28'), endDate: new Date('2026-12-28'), totalSlots: 25, bookedSlots: 25, status: 'sold_out' }
         ],
         isFeatured: true,
         isPopular: true,
-        rating: 4.88,
-        totalReviews: 112
+        rating: 4.89,
+        totalReviews: 92
       },
       {
-        title: 'Har Ki Dun – The Valley of Gods',
-        slug: 'har-ki-dun-valley-of-gods',
-        tagline: 'Cradle-shaped amphitheater valley steeped in Mahabharata folklore and ancient wooden architecture.',
-        destination: 'Govind Pashu Vihar National Park, Uttarakhand',
-        state: 'Uttarakhand',
-        difficulty: 'Moderate',
-        durationDays: 7,
-        durationNights: 6,
-        price: 11499,
-        originalPrice: 15000,
-        altitude: '11,700 ft / 3,566 m',
-        trekDistance: '47 km',
-        bestSeason: 'April to June & Sept to Dec',
-        maxGroupSize: 16,
-        ageLimit: '12 - 58 years',
-        pickupDropLocation: 'Dehradun Railway Station (6:30 AM)',
+        title: 'Rajmachi Fort & Kondane Caves Weekend Camp',
+        slug: 'rajmachi-fort-kondane-caves-weekend-camp',
+        tagline: 'Twin fortresses Shrivardhan and Manoranjan overlooking the mystical canyons of Karjat.',
+        destination: 'Lonavala & Khandala Region, Maharashtra',
+        state: 'Maharashtra',
+        difficulty: 'Easy to Moderate',
+        durationDays: 2,
+        durationNights: 1,
+        price: 1999,
+        originalPrice: 2499,
+        altitude: '2,710 ft / 826 m',
+        trekDistance: '14 km',
+        bestSeason: 'June to March',
+        maxGroupSize: 22,
+        ageLimit: '10 - 55 years',
+        pickupDropLocation: 'Lonavala Railway Station / Karjat Station',
         images: [
-          'https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=1200&q=80',
+          'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1200&q=80',
           'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80',
           'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80'
         ],
-        overview: 'Har Ki Dun is one of the most culturally rich and visually astounding valley treks in the Garhwal Himalayas. Walking through centuries-old wooden villages like Osla and Gangad where polyandry was once practiced and ancient Duryodhana temples stand, the trail unfolds into an immense glacier-carved valley framed by the towering Swargarohini massif.',
+        overview: 'Rajmachi consists of two fortified peaks—Shrivardhan and Manoranjan—with a wide plateau in between. Nestled amid the lush Sahyadri hills connecting Karjat to Lonavala, this trek features the ancient 1st-century BC Buddhist Kondane rock-cut caves, sparkling forest streams, and high-energy campfire nights under the stars in Udhewadi village.',
         highlights: [
-          'Stunning views of Swargarohini I, II, III peaks where Pandavas ascended to heaven',
-          'Ancient Himalayan wooden villages with unique architecture and culture',
-          'Rich flora and fauna of Govind Pashu Vihar National Park',
-          'Deep wilderness experience far from mobile connectivity and work emails'
+          'Panoramic vistas of Ulhas river valley and Duke’s Nose from Shrivardhan Balekilla',
+          'Exploring ancient 2,000-year-old Buddhist rock architecture at Kondane Caves',
+          'Tent camping at Udhewadi village with warm acoustic campfire night',
+          'Scenic trail popular with young professionals escaping Mumbai and Pune'
         ],
         itinerary: [
-          { day: 1, title: 'Dehradun to Sankri basecamp', description: '210 km drive along Yamuna and Tons rivers. Overnight in Sankri.', distance: '210 km drive', altitude: '6,400 ft', stay: 'Homestay', meals: 'Dinner' },
-          { day: 2, title: 'Sankri to Taluka & trek to Pauni Ghaat', description: 'Drive to Taluka roadhead and begin walking along Supin river.', distance: '12 km drive + 10 km trek', altitude: '8,200 ft', stay: 'Tents', meals: 'All meals' },
-          { day: 3, title: 'Pauni Ghaat to Kalkattiyadhar via Osla', description: 'Trek past the ancient 500-year-old village of Osla to the high ridge camp of Kalkattiyadhar.', distance: '9 km trek', altitude: '9,800 ft', stay: 'Tents', meals: 'All meals' },
-          { day: 4, title: 'Kalkattiyadhar to Har Ki Dun Valley & Maninda Tal exploration', description: 'Reach the majestic cradle valley of Har Ki Dun. Marvel at Jaundhar Glacier and Swargarohini.', distance: '8 km trek', altitude: '11,700 ft', stay: 'Tents in Har Ki Dun', meals: 'All meals' },
-          { day: 5, title: 'Har Ki Dun to Pauni Ghaat', description: 'Descent trail retracing the Supin river gorge.', distance: '14 km trek', altitude: '8,200 ft', stay: 'Tents', meals: 'All meals' },
-          { day: 6, title: 'Pauni Ghaat to Taluka and Sankri', description: 'Trek back to Taluka and drive back to Sankri. Celebration dinner.', distance: '10 km trek + drive', altitude: '6,400 ft', stay: 'Guest House', meals: 'All meals' },
-          { day: 7, title: 'Sankri to Dehradun', description: 'Return drive to Dehradun railway station, reaching by 6:00 PM.', distance: '210 km drive', altitude: '2,100 ft', stay: 'N/A', meals: 'Breakfast' }
+          {
+            day: 1,
+            title: 'Saturday: Karjat to Kondane Caves & Ascent to Udhewadi',
+            description: 'Meet the Beyond 9 to 5 crew at Karjat station. Short transfer to Kondivade village. Trek through lush greenery, explore ancient Kondane Caves, and ascend the forested trail to Udhewadi plateau. Tent allotment, village dinner, and acoustic jam session under the stars.',
+            distance: '8 km trek (4 hrs)',
+            altitude: '2,710 ft',
+            stay: 'Alpine Tents in Udhewadi',
+            meals: 'Breakfast, Packed Lunch, Hot Village Dinner'
+          },
+          {
+            day: 2,
+            title: 'Sunday: Shrivardhan Summit & Scenic Trail to Lonavala',
+            description: 'Early morning climb to Shrivardhan Fort for sunrise. Explore historical water cisterns and fortifications. Descend toward Lonavala via the scenic Tungarli road. Board local trains or private bus back home by 5:00 PM.',
+            distance: '6 km walk',
+            altitude: '2,710 ft -> 2,000 ft',
+            stay: 'N/A',
+            meals: 'Breakfast, Tea'
+          }
         ],
-        inclusions: ['Transport Dehradun-Sankri-Taluka return', 'All meals, certified trek guides, camping equipment, permits and national park fees'],
-        exclusions: ['Personal porter fees, personal gear, items not mentioned'],
-        thingsToCarry: [{ category: 'Gear', items: ['Trekking boots', 'Rucksack 60L', 'Down jacket', 'Trek poles'] }],
-        importantInstructions: ['Digital detox zone — no cell reception past Sankri'],
-        cancellationPolicy: 'Free cancellation up to 15 days prior.',
+        inclusions: [
+          'Tent accommodation on twin sharing at Udhewadi',
+          'All meals (2 Breakfasts, 1 Lunch, 1 Dinner)',
+          'Local transportation Karjat to base roadhead',
+          'Certified Beyond 9 to 5 leaders and campfire logistics'
+        ],
+        exclusions: ['Train tickets to Karjat / Lonavala', 'Personal purchases'],
+        thingsToCarry: [
+          { category: 'Overnight Gear', items: ['Trek pants and 2 dry-fit shirts', 'Torch / Headlamp', 'Bed sheet / light sleeping blanket', 'Toiletries & power bank'] }
+        ],
+        importantInstructions: ['Respect villagers and maintain quiet hours after 10:30 PM'],
+        cancellationPolicy: 'Free cancellation up to 48 hours prior.',
         batches: [
-          { batchId: 'HKD-2027-APR-01', startDate: new Date('2027-04-18'), endDate: new Date('2027-04-24'), totalSlots: 16, bookedSlots: 4, status: 'available' },
-          { batchId: 'HKD-2027-MAY-01', startDate: new Date('2027-05-02'), endDate: new Date('2027-05-08'), totalSlots: 16, bookedSlots: 7, status: 'available' }
+          { batchId: 'RAJ-MH-DEC-01', startDate: new Date('2026-12-19'), endDate: new Date('2026-12-20'), totalSlots: 22, bookedSlots: 15, status: 'available' },
+          { batchId: 'RAJ-MH-DEC-02', startDate: new Date('2026-12-26'), endDate: new Date('2026-12-27'), totalSlots: 22, bookedSlots: 22, status: 'sold_out' },
+          { batchId: 'RAJ-MH-JAN-01', startDate: new Date('2027-01-09'), endDate: new Date('2027-01-10'), totalSlots: 22, bookedSlots: 7, status: 'available' }
         ],
         isFeatured: false,
         isPopular: true,
-        rating: 4.96,
-        totalReviews: 42
+        rating: 4.87,
+        totalReviews: 76
       },
       {
-        title: 'Brahmatal Winter Summit & Alpine Lakes',
-        slug: 'brahmatal-winter-summit-trek',
-        tagline: 'The best winter summit overlooking the grand walls of Mount Trishul and Nanda Ghunti.',
-        destination: 'Lohajung, Chamoli, Uttarakhand',
-        state: 'Uttarakhand',
-        difficulty: 'Moderate',
-        durationDays: 6,
-        durationNights: 5,
-        price: 9200,
-        originalPrice: 12500,
-        altitude: '12,250 ft / 3,734 m',
-        trekDistance: '24 km',
-        bestSeason: 'December to March',
-        maxGroupSize: 18,
-        ageLimit: '10 - 55 years',
-        pickupDropLocation: 'Rishikesh / Kathgodam (6:00 AM)',
+        title: 'Torna Fort – The Monumental Prachandagad Trek',
+        slug: 'torna-fort-prachandagad-monsoon-trek',
+        tagline: 'Scale the highest fort in Pune district, where Chhatrapati Shivaji Maharaj captured his first fortress.',
+        destination: 'Pune Region, Maharashtra',
+        state: 'Maharashtra',
+        difficulty: 'Moderate to Difficult',
+        durationDays: 1,
+        durationNights: 0,
+        price: 1199,
+        originalPrice: 1599,
+        altitude: '4,603 ft / 1,403 m',
+        trekDistance: '12 km',
+        bestSeason: 'June to February',
+        maxGroupSize: 25,
+        ageLimit: '14 - 48 years',
+        pickupDropLocation: 'Pune: Swargate, Katraj, Chandani Chowk (5:30 AM)',
         images: [
           'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
-          'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1200&q=80',
-          'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80'
+          'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1200&q=80'
         ],
-        overview: 'While most Himalayan treks remain inaccessible in peak winter, Brahmatal opens up like a winter fairytale. Walk upon frozen lakes where Lord Brahma was believed to have meditated, and ascend a razor-sharp summit ridge that brings you face-to-face with the immense 7,000+ meter walls of Mount Trishul and Nanda Ghunti.',
+        overview: 'Rightly called Prachandagad (the massive fort), Torna stands as the tallest hill fort in the entire Pune district. Ascending from Velhe village, the trail boasts steep rocky ridges, ancient stone bastions, and the breathtaking Zunjar Machi ridge. A dream weekend trek for Pune and Mumbai software engineers craving a steep physical workout and legendary Maratha history.',
         highlights: [
-          'Unrivalled front-row view of Mount Trishul (7,120 m) and Nanda Ghunti (6,309 m)',
-          'Frozen high altitude lakes — Bekaltal and Brahmatal',
-          'Snow-clad oak and rhododendron forests resembling Narnia',
-          'Panoramic views of the famous Roopkund trail from the top'
+          'Steep ridge climbing with magnificent views of Panshet and Bhatghar reservoirs',
+          'Walking upon the majestic Zunjar Machi and Budhla Machi fortifications',
+          'Historic Torna temple and massive stone ramparts constructed in the 17th century',
+          'Wholesome hot Pithla Bhakri and Thecha lunch in Velhe village'
         ],
         itinerary: [
-          { day: 1, title: 'Drive from Rishikesh to Lohajung', description: '225 km scenic drive along the Alaknanda and Pindar rivers. Briefing at Lohajung basecamp.', distance: '225 km drive', altitude: '7,600 ft', stay: 'Homestay', meals: 'Dinner' },
-          { day: 2, title: 'Lohajung to Bekaltal', description: 'Ascend through oak forests to the frozen Bekaltal lake surrounded by towering trees.', distance: '6 km trek', altitude: '9,885 ft', stay: 'Tents', meals: 'All meals' },
-          { day: 3, title: 'Bekaltal to Brahmatal Campsite', description: 'Break through tree-line into undulating snowy bugyals (meadows). Camp near Brahmatal.', distance: '7 km trek', altitude: '10,440 ft', stay: 'Tents', meals: 'All meals' },
-          { day: 4, title: 'Brahmatal Summit Push & Descent to Khorurai', description: 'Early summit push to 12,250 ft for dramatic panorama of Trishul massif.', distance: '7.5 km trek', altitude: '12,250 ft Summit', stay: 'Tents', meals: 'All meals' },
-          { day: 5, title: 'Khorurai to Lohajung', description: 'Gentle morning walk back down into Lohajung basecamp.', distance: '4 km trek', altitude: '7,600 ft', stay: 'Homestay', meals: 'All meals' },
-          { day: 6, title: 'Lohajung to Rishikesh', description: 'Departure drive back to Rishikesh, reaching by 6:00 PM.', distance: '225 km drive', altitude: '1,120 ft', stay: 'N/A', meals: 'Breakfast' }
+          {
+            day: 1,
+            title: 'Single Day Expedition from Pune',
+            description: 'Depart from Pune at 5:30 AM in private bus. Reach Velhe base village by 7:30 AM. Fuel up with breakfast and begin the steep climb. Summit by 11:30 AM. Explore Mengai Devi temple and Zunjar Machi. Descend to base village by 3:30 PM for celebration lunch. Arrive back in Pune by 7:30 PM.',
+            distance: '12 km round-trip steep hike (6 hrs)',
+            altitude: '4,603 ft Summit',
+            stay: 'N/A',
+            meals: 'Breakfast, Traditional Maharashtrian Lunch, Evening Tea'
+          }
         ],
-        inclusions: ['Transport from Rishikesh and return', 'Full mountaineering equipment, microspikes, gaiters, tents, meals, guides, permits'],
-        exclusions: ['Personal porterage, personal clothing, tips and personal snacks'],
-        thingsToCarry: [{ category: 'Winter Wear', items: ['Heavy down jacket', 'Fleece thermals', 'Snow trekking shoes', 'Balaclava'] }],
-        importantInstructions: ['Crampons/microspikes provided by Beyond 9 to 5 are mandatory for snow sections'],
-        cancellationPolicy: 'Free cancellation up to 15 days before trek start.',
+        inclusions: [
+          'Pune to Velhe return private transport',
+          'Breakfast, Maharashtrian unlimited lunch, evening tea',
+          'Certified mountaineering trek leaders from Beyond 9 to 5',
+          'First aid and emergency medical kit'
+        ],
+        exclusions: ['Personal bottled water and snacks'],
+        thingsToCarry: [
+          { category: 'Day Pack', items: ['Trek shoes with deep traction', '2.5 liters water', 'Cap and sunglasses', 'Small backpack'] }
+        ],
+        importantInstructions: ['Steep rocky slopes require slow, mindful footwork on descent'],
+        cancellationPolicy: '100% refund up to 48 hours before the trek.',
         batches: [
-          { batchId: 'BT-2026-DEC-01', startDate: new Date('2026-12-20'), endDate: new Date('2026-12-25'), totalSlots: 18, bookedSlots: 11, status: 'filling_fast' },
-          { batchId: 'BT-2027-JAN-01', startDate: new Date('2027-01-10'), endDate: new Date('2027-01-15'), totalSlots: 18, bookedSlots: 6, status: 'available' }
+          { batchId: 'TOR-MH-DEC-01', startDate: new Date('2026-12-14'), endDate: new Date('2026-12-14'), totalSlots: 25, bookedSlots: 17, status: 'filling_fast' },
+          { batchId: 'TOR-MH-DEC-02', startDate: new Date('2026-12-21'), endDate: new Date('2026-12-21'), totalSlots: 25, bookedSlots: 10, status: 'available' },
+          { batchId: 'TOR-MH-JAN-01', startDate: new Date('2027-01-04'), endDate: new Date('2027-01-04'), totalSlots: 25, bookedSlots: 6, status: 'available' }
         ],
         isFeatured: false,
-        isPopular: false,
-        rating: 4.89,
-        totalReviews: 38
+        isPopular: true,
+        rating: 4.91,
+        totalReviews: 84
       },
       {
-        title: 'Triund & Snowline Weekend Trek',
-        slug: 'triund-snowline-weekend-trek',
-        tagline: 'The crown jewel of Dharamshala with dramatic Dhauladhar granite walls right above your tent.',
-        destination: 'McLeod Ganj, Himachal Pradesh',
-        state: 'Himachal Pradesh',
-        difficulty: 'Easy',
+        title: 'Sandhan Valley – The Valley of Shadows',
+        slug: 'sandhan-valley-canyon-trek-rappelling',
+        tagline: 'Canyon descent through a 200 ft deep rock gorge with rappelling and hanging valley camping.',
+        destination: 'Bhandardara / Nashik Region, Maharashtra',
+        state: 'Maharashtra',
+        difficulty: 'Moderate to Difficult',
         durationDays: 2,
         durationNights: 1,
-        price: 2999,
-        originalPrice: 4500,
-        altitude: '9,350 ft / 2,850 m',
-        trekDistance: '18 km',
-        bestSeason: 'March to December',
-        maxGroupSize: 25,
-        ageLimit: '8 - 60 years',
-        pickupDropLocation: 'McLeod Ganj Main Square (9:30 AM)',
+        price: 2499,
+        originalPrice: 3200,
+        altitude: '3,200 ft',
+        trekDistance: '12 km',
+        bestSeason: 'November to May (Winter & Pre-Monsoon)',
+        maxGroupSize: 20,
+        ageLimit: '15 - 45 years',
+        pickupDropLocation: 'Mumbai: Dadar, Kasara | Pune: FC Road, Wakad',
         images: [
-          'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1200&q=80',
+          'https://images.unsplash.com/photo-1527004013197-933c4bb611b3?auto=format&fit=crop&w=1200&q=80',
           'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
           'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80'
         ],
-        overview: 'The ideal quick weekend mountain escape for anyone looking to step out of their corporate chair on Friday evening and stand beneath towering 17,000 ft Himalayan peaks on Saturday afternoon. Gaze at the sparkling lights of Kangra valley on one side and sheer snow-capped granite spires on the other.',
+        overview: 'Sandhan Valley is India’s premier water-carved rock canyon, located in the Sahyadri Western Ghats near Samrad village. Squeezed between towering 200-foot sheer basalt walls where the sunlight barely reaches the bottom, this technical expedition includes water wading, boulder hopping, technical rock rappelling with harness, and an unforgettable wilderness camp.',
         highlights: [
-          'Short, thrilling hike accessible for beginners and weekend explorers',
-          'Unrivalled closeness to the vertical Dhauladhar mountain face',
-          'Sunset over Kangra valley and stargazing by the camp',
-          'McLeod Ganj Tibetan culture and cafe exploration'
+          'Descending through a 2-kilometer natural basalt gorge with 200 ft high vertical rock walls',
+          'Exciting 45-foot and 20-foot guided technical rappelling sections',
+          'Camping under millions of twinkling stars on the sandy floor of the gorge',
+          'Campfire tales, bonfire songs, and hot rustic village food in the canyon'
         ],
         itinerary: [
-          { day: 1, title: 'McLeod Ganj to Triund Ridge Top', description: 'Trek from Bhagsu/Dharamkot via Magic View Cafe to Triund ridge. Sunset over Kangra valley.', distance: '9 km trek (4 hrs)', altitude: '9,350 ft', stay: 'Alpine Dome Tents', meals: 'Dinner' },
-          { day: 2, title: 'Triund to Snowline Cafe & Descent to McLeod Ganj', description: 'Early morning hike to Snowline cafe for panoramic views before descending to McLeod Ganj by 3 PM.', distance: '9 km trek (3-4 hrs)', altitude: '9,350 ft -> 6,800 ft', stay: 'N/A', meals: 'Breakfast' }
+          {
+            day: 1,
+            title: 'Saturday: Reach Samrad & Enter the Valley of Shadows',
+            description: 'Early morning arrival at Samrad base village. Enjoy hot Poha and chai. Enter the dramatic canyon. Wade through chest-deep natural rock pools and descend through massive boulders. Complete the first rappelling section with our certified technical leads. Setup tents inside the valley by evening for a grand bonfire dinner.',
+            distance: '6 km technical canyon descent',
+            altitude: '3,200 ft -> 2,100 ft',
+            stay: 'Canyon Wilderness Tents',
+            meals: 'Breakfast, Packed Lunch, Hot Campfire Dinner'
+          },
+          {
+            day: 2,
+            title: 'Sunday: Dehne Village Trail & Return',
+            description: 'Morning wake-up with hot tea in the heart of the canyon. Trek toward Dehne village. Enjoy a hearty celebration lunch, board local transport to Asangaon/Kasara, and return to Mumbai and Pune by 7:30 PM.',
+            distance: '6 km walk',
+            altitude: '2,100 ft',
+            stay: 'N/A',
+            meals: 'Breakfast, Village Lunch'
+          }
         ],
-        inclusions: ['Dome tents on twin/triple sharing, sleeping bags, hot dinner, breakfast, certified trek leader'],
-        exclusions: ['Travel to/from McLeod Ganj, personal snacks, water bottles'],
-        thingsToCarry: [{ category: 'Gear', items: ['Trek shoes with grip', 'Warm fleece', 'Headlamp', 'Refillable water bottle'] }],
-        importantInstructions: ['Triund is a single-use plastic free zone. Keep trail clean.'],
-        cancellationPolicy: 'Free cancellation up to 48 hours prior.',
+        inclusions: [
+          'Travel from Mumbai (Kasara) / Pune to base and return',
+          'Technical safety equipment (harness, carabiners, ropes, helmets)',
+          'Certified technical mountaineering leads',
+          'Tent stay, sleeping bags, and all meals (2 Breakfasts, 2 Lunches, 1 Dinner)'
+        ],
+        exclusions: ['Personal porterage and personal gear'],
+        thingsToCarry: [
+          { category: 'Technical Canyon Gear', items: ['Trekking shoes with sturdy rubber soles', 'Full track pants to protect knees on rocks', 'Headlamp / Torch with spare batteries', 'Personal dry bag for electronics'] }
+        ],
+        importantInstructions: ['Helmets and technical harness are mandatory during rappelling sections'],
+        cancellationPolicy: '100% refund up to 5 days before trek. 50% between 2-4 days.',
         batches: [
-          { batchId: 'TR-2026-DEC-01', startDate: new Date('2026-12-12'), endDate: new Date('2026-12-13'), totalSlots: 25, bookedSlots: 15, status: 'available' },
-          { batchId: 'TR-2026-DEC-02', startDate: new Date('2026-12-19'), endDate: new Date('2026-12-20'), totalSlots: 25, bookedSlots: 21, status: 'filling_fast' },
-          { batchId: 'TR-2026-DEC-03', startDate: new Date('2026-12-26'), endDate: new Date('2026-12-27'), totalSlots: 25, bookedSlots: 25, status: 'sold_out' }
+          { batchId: 'SAN-MH-DEC-01', startDate: new Date('2026-12-19'), endDate: new Date('2026-12-20'), totalSlots: 20, bookedSlots: 16, status: 'filling_fast' },
+          { batchId: 'SAN-MH-DEC-02', startDate: new Date('2026-12-26'), endDate: new Date('2026-12-27'), totalSlots: 20, bookedSlots: 20, status: 'sold_out' },
+          { batchId: 'SAN-MH-JAN-01', startDate: new Date('2027-01-09'), endDate: new Date('2027-01-10'), totalSlots: 20, bookedSlots: 8, status: 'available' }
         ],
-        isFeatured: false,
+        isFeatured: true,
         isPopular: true,
-        rating: 4.86,
-        totalReviews: 95
+        rating: 4.97,
+        totalReviews: 110
       }
     ];
 
-    await Trek.insertMany(treks);
-    console.log(`[Seed] Successfully seeded ${treks.length} authentic Himalayan treks!`);
+    await Trek.insertMany(maharashtraTreks);
+    console.log(`[Seed] Successfully seeded ${maharashtraTreks.length} authentic BEYOND 9 TO 5 Maharashtra treks!`);
 
-    // 3. Testimonials from 9-to-5 Professionals
+    // 4. Testimonials from Corporate Professionals in Pune & Mumbai
     const testimonials = [
       {
-        name: 'Aishwarya Raman',
-        designation: 'Senior Product Manager @ Fintech Bengaluru',
-        trekName: 'Kedarkantha Winter Snow Trek',
+        name: 'Tanvi Deshmukh',
+        designation: 'Senior Frontend Engineer @ Hinjawadi Phase 1, Pune',
+        trekName: 'Harishchandragad & Kokankada Cliff Trek',
         avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80',
         rating: 5,
-        comment: 'Working 60-hour weeks in tech had completely drained my spirit. Beyond 9 to 5 provided the exact escape I needed. The trek leaders were immensely safety-conscious, warm, and fun. Watching the sunrise from Kedarkantha summit at -8°C gave me clarity I had not felt in years!',
-        trekDate: 'January 2026',
+        comment: 'After grueling 10-hour sprint cycles in Hinjawadi, Beyond 9 to 5’s Harishchandragad trek was pure magic. Watching the crimson sunset over the Kokankada cliff while having hot ginger chai erased an entire month of corporate stress. Impeccably organized by the trek leaders!',
+        trekDate: 'November 2026',
         isFeatured: true
       },
       {
-        name: 'Siddharth Nair',
-        designation: 'Management Consultant @ Gurugram',
-        trekName: 'Hampta Pass & Chandratal Lake',
+        name: 'Pratik Sawant',
+        designation: 'Finance Associate @ BKC, Mumbai',
+        trekName: 'Kalsubai Peak – Highest Peak of Maharashtra',
         avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80',
         rating: 5,
-        comment: 'Trekked with Beyond 9 to 5 after seeing their Instagram community. Everything from the logistics, food at 12,000 ft, and river crossings was managed with absolute military precision. If you are stuck in an office cubicle, book a trek with them now!',
-        trekDate: 'July 2026',
+        comment: 'As someone living in Mumbai with zero mountain experience, the ladder sections on Kalsubai initially terrified me. But the Beyond 9 to 5 team maintained safety at every step. Standing at 5,400 ft watching the sunrise was the best weekend decision I ever made.',
+        trekDate: 'October 2026',
         isFeatured: true
       },
       {
-        name: 'Pooja Kashyap',
-        designation: 'UI/UX Lead @ Mumbai',
-        trekName: 'Kasol & Kheerganga Weekend Escape',
+        name: 'Shreya Kulkarni',
+        designation: 'Product Designer @ Magarpatta Cybercity, Pune',
+        trekName: 'Devkund Secret Waterfall Trail',
         avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
         rating: 5,
-        comment: 'As a solo female traveler joining a group of strangers, I was initially nervous. But the Beyond 9 to 5 community welcomed me like family from minute one. Acoustic songs around the bonfire and soaking in hot springs after 12 km hike was bliss.',
-        trekDate: 'October 2026',
+        comment: 'Joined as a solo female traveler from Pune. The crowd was friendly, vibrant, and respectful. The turquoise waters of Devkund hidden deep in the Tamhini Ghats are breathtaking. Beyond 9 to 5 is genuinely the best adventure club in Maharashtra.',
+        trekDate: 'September 2026',
         isFeatured: true
       }
     ];
 
     await Testimonial.insertMany(testimonials);
-    console.log(`[Seed] Seeded ${testimonials.length} reviews from verified adventurers!`);
+    console.log(`[Seed] Seeded ${testimonials.length} Maharashtra corporate traveler reviews!`);
 
-    // 4. Instagram Feed & Community Gallery Posts (referencing @beyond9to5__)
+    // 5. Instagram Community Gallery referencing @beyond9to5__ in the Sahyadris
     const galleryItems = [
       {
-        title: 'Kedarkantha Golden Hour Summit Push',
-        location: 'Uttarakhand Himalayas',
-        imageUrl: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
-        caption: 'Standing at 12,500 ft where Zoom calls can never reach you. #Beyond9to5 #EscapeTheRoutine',
+        title: 'Sunset at Kokankada Concave Overhang',
+        location: 'Harishchandragad, Ahmednagar',
+        imageUrl: 'https://images.unsplash.com/photo-1626014303757-6466336e890a?auto=format&fit=crop&w=800&q=80',
+        caption: '1,800 ft vertical drop into the Konkan plains. No deadlines can reach us here. #Beyond9to5 #SahyadriTreks #Maharashtra',
         instagramPostUrl: 'https://www.instagram.com/beyond9to5__/',
         category: 'Summit Moments',
-        likes: 342,
+        likes: 489,
         isFeatured: true
       },
       {
-        title: 'Hampta Pass Ridge Crossing',
-        location: 'Kullu to Spiti Valley',
-        imageUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80',
-        caption: 'When green valleys turn into the Martian desert of Spiti. What a crew! Tag your trek squad. 🏔️',
+        title: 'Dawn Above the Clouds at Kalsubai (5,400 ft)',
+        location: 'Igatpuri / Nashik Region',
+        imageUrl: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
+        caption: 'Standing on the highest peak of Maharashtra! Cold morning winds and golden Sahyadri skies. #Beyond9to5Community',
         instagramPostUrl: 'https://www.instagram.com/beyond9to5__/',
-        category: 'Himalayas',
-        likes: 519,
+        category: 'Summit Moments',
+        likes: 624,
         isFeatured: true
       },
       {
-        title: 'Stargazing at Kheerganga Top',
-        location: 'Parvati Valley, HP',
+        title: 'Devkund Secret Natural Lagoon',
+        location: 'Tamhini Ghat, Raigad',
         imageUrl: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80',
-        caption: 'Campfire acoustic jams, warm chai, and 10,000 shooting stars above. The only Monday blues we accept.',
+        caption: 'Trekking through stream crossings to reach the turquoise plunge pool. Who said you need to fly out of Maharashtra for paradise? 🌊',
+        instagramPostUrl: 'https://www.instagram.com/beyond9to5__/',
+        category: 'Himalayas', // Will map to Sahyadri Waterfalls
+        likes: 541,
+        isFeatured: true
+      },
+      {
+        title: 'Stargazing Camp at Rajmachi Plateau',
+        location: 'Lonavala & Khandala Region',
+        imageUrl: 'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80',
+        caption: 'Bonfire jams, warm Pithla Bhakri, and millions of stars over Udhewadi village. The ultimate Friday-to-Sunday reset.',
         instagramPostUrl: 'https://www.instagram.com/beyond9to5__/',
         category: 'Campsite Life',
-        likes: 428,
+        likes: 382,
         isFeatured: true
       },
       {
-        title: 'Dhauladhar Granite Walls at Triund',
-        location: 'McLeod Ganj',
-        imageUrl: 'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80',
-        caption: 'Weekend team out of the city and onto the snowline ridge. #Beyond9to5Community',
+        title: 'Descending the 200 ft Basalt Gorge at Sandhan',
+        location: 'Bhandardara, Maharashtra',
+        imageUrl: 'https://images.unsplash.com/photo-1527004013197-933c4bb611b3?auto=format&fit=crop&w=800&q=80',
+        caption: 'Inside the Valley of Shadows! Technical rappelling and natural rock canyons with our weekend squad.',
         instagramPostUrl: 'https://www.instagram.com/beyond9to5__/',
         category: 'Weekend Treks',
-        likes: 275,
+        likes: 712,
         isFeatured: true
       },
       {
-        title: 'Brahmatal Frozen Lake Trail',
-        location: 'Chamoli, Garhwal',
-        imageUrl: 'https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?auto=format&fit=crop&w=800&q=80',
-        caption: 'Walking upon frozen waters surrounded by Himalayan silence. Nothing beats this freedom.',
-        instagramPostUrl: 'https://www.instagram.com/beyond9to5__/',
-        category: 'Summit Moments',
-        likes: 614,
-        isFeatured: true
-      },
-      {
-        title: 'Community Bond on the Trail',
-        location: 'Har Ki Dun Valley',
-        imageUrl: 'https://images.unsplash.com/photo-1527004013197-933c4bb611b3?auto=format&fit=crop&w=800&q=80',
-        caption: 'Strangers on Friday. Best friends by Sunday. That is the magic of the mountains.',
+        title: 'Torna Fort Ramparts & Zunjar Machi',
+        location: 'Pune Region, Maharashtra',
+        imageUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80',
+        caption: 'Scaling the massive Prachandagad fort with the Beyond 9 to 5 family. Walking through centuries of Maratha valour.',
         instagramPostUrl: 'https://www.instagram.com/beyond9to5__/',
         category: 'Community',
-        likes: 388,
+        likes: 430,
         isFeatured: true
       }
     ];
 
     await Gallery.insertMany(galleryItems);
-    console.log(`[Seed] Seeded ${galleryItems.length} Instagram community gallery posts!`);
+    console.log(`[Seed] Seeded ${galleryItems.length} Sahyadri community photos!`);
 
-    // 5. Seed an initial confirmed booking for Demo User
-    const kedar = await Trek.findOne({ slug: 'kedarkantha-winter-snow-trek' });
-    if (kedar && demoUser) {
-      const demoBatch = kedar.batches[0];
+    // 6. Seed sample confirmed booking for Demo User
+    const harish = await Trek.findOne({ slug: 'harishchandragad-kokankada-cliff-trek' });
+    if (harish && demoUser) {
+      const demoBatch = harish.batches[0];
       const newBooking = await Booking.create({
-        bookingId: 'B9TO5-842911-304',
+        bookingId: 'B9TO5-MH-7712-401',
         user: demoUser._id,
-        trek: kedar._id,
-        trekTitle: kedar.title,
+        trek: harish._id,
+        trekTitle: harish.title,
         batchId: demoBatch.batchId,
         startDate: demoBatch.startDate,
         endDate: demoBatch.endDate,
@@ -630,25 +614,25 @@ const seedDatabase = async () => {
         emergencyPhone: '+91 98123 45679',
         participants: [
           { name: 'Rohan Sharma', age: 28, gender: 'Male', phone: '+91 98123 45678' },
-          { name: 'Kunal Verma', age: 29, gender: 'Male', phone: '+91 98123 45670' }
+          { name: 'Siddhesh Patil', age: 27, gender: 'Male', phone: '+91 98123 45670' }
         ],
         participantCount: 2,
-        basePricePerPerson: kedar.price,
-        subtotal: kedar.price * 2,
-        gstAmount: Math.round(kedar.price * 2 * 0.05),
-        totalAmount: kedar.price * 2 + Math.round(kedar.price * 2 * 0.05),
+        basePricePerPerson: harish.price,
+        subtotal: harish.price * 2,
+        gstAmount: Math.round(harish.price * 2 * 0.05),
+        totalAmount: harish.price * 2 + Math.round(harish.price * 2 * 0.05),
         paymentStatus: 'completed',
         bookingStatus: 'confirmed',
-        razorpayOrderId: 'order_seed_demo_9921',
-        razorpayPaymentId: 'pay_demo_success_8842',
-        specialNotes: 'Looking forward to the winter summit!'
+        razorpayOrderId: 'order_seed_mh_demo_101',
+        razorpayPaymentId: 'pay_mh_verified_552',
+        specialNotes: 'Pune pickup at FC Road required.'
       });
-      console.log(`[Seed] Seeded sample confirmed booking: ${newBooking.bookingId}`);
+      console.log(`[Seed] Seeded sample confirmed Maharashtra booking: ${newBooking.bookingId}`);
     }
 
-    console.log('[Seed] Database initialization and seed completed successfully!');
+    console.log('[Seed] Maharashtra database seed completed successfully!');
   } catch (seedErr) {
-    console.error('[Seed] Error during database seeding:', seedErr);
+    console.error('[Seed] Error during Maharashtra database seeding:', seedErr);
   }
 };
 

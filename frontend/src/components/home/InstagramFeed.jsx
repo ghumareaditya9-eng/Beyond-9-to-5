@@ -88,7 +88,7 @@ const InstagramFeed = () => {
             className="inline-flex items-center space-x-2 bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:from-purple-700 hover:to-amber-600 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full shadow-md hover:shadow-lg transition-transform hover:scale-105"
           >
             <Instagram className="w-4 h-4" />
-            <span>Follow @beyond9to5__ for Daily Himalayan Updates</span>
+            <span>Follow @beyond9to5__ for Upcoming Sahyadri Trek Batches</span>
             <ExternalLink className="w-3.5 h-3.5 ml-1" />
           </a>
         </div>

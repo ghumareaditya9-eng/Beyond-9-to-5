@@ -19,7 +19,7 @@ const ContactPage = () => {
     email: '',
     phone: '',
     subject: 'Trek Inquiry',
-    trekOfInterest: 'Kedarkantha Winter Snow Trek',
+    trekOfInterest: 'Harishchandragad & Kokankada Cliff Trek',
     message: ''
   });
   const [loading, setLoading] = useState(false);
@@ -31,20 +31,24 @@ const ContactPage = () => {
 
   const faqs = [
     {
-      q: 'Can solo travelers or solo female travelers join your treks?',
-      a: 'Absolutely! Over 40% of Beyond 9 to 5 adventurers join as solo travelers. We uphold strict female safety protocols, separate tent arrangements on twin/triple sharing, and certified female trek marshals on popular routes.'
+      q: 'Can solo travelers or solo female travelers join your Sahyadri treks?',
+      a: 'Absolutely! Over 45% of Beyond 9 to 5 adventurers join as solo travelers. We uphold strict female safety protocols, separate tent arrangements on camping treks (Rajmachi, Harishchandragad), and certified trek leads with female marshals on our weekend batches.'
     },
     {
-      q: 'How fit do I need to be for an Easy to Moderate trek like Kedarkantha?',
-      a: 'You do not need to be a professional marathoner. If you can briskly walk or jog 4 km in 30 minutes, or climb 4 flights of stairs without gasping for breath, you are fit to summit Kedarkantha, Brahmatal, or Kheerganga.'
+      q: 'How fit do I need to be for treks like Kalsubai Peak or Harishchandragad?',
+      a: 'Most Maharashtra Sahyadri treks range from Easy-Moderate to Moderate. If you can walk 4-5 km comfortably or climb 4-5 flights of stairs without extreme exhaustion, you can comfortably summit Kalsubai or trek to Kokankada. Our leads maintain an enjoyable, steady group pace with regular hydration breaks.'
     },
     {
-      q: 'Do I need to purchase expensive trekking equipment before my first trip?',
-      a: 'No! We provide high-altitude 4-season tents, sub-zero sleeping bags, fleece liners, crampons/microspikes, and gaiters without extra fees. You only need personal clothing, thermal layers, and good waterproof ankle-high trekking boots.'
+      q: 'Where are the pickup and drop-off points in Pune and Mumbai?',
+      a: 'We provide dedicated non-AC/AC private bus transits. In Pune: FC Road (Goodluck Cafe), Wakad (Hinjawadi Flyover), and Nashik Phata. In Mumbai: Dadar (Pritam Hotel), Chembur, Vashi Highway, and Thane (Teen Hath Naka). Specific pickup timings are shared on our batch WhatsApp group 24 hours prior.'
     },
     {
-      q: 'What type of food is served on the trail?',
-      a: 'We serve freshly prepared vegetarian, high-energy mountain meals 3 times a day, along with evening tea, snacks, and morning porridge. The nutrition is curated specifically to aid high-altitude acclimatization.'
+      q: 'What type of food is served on the trek?',
+      a: 'We support local Sahyadri village families who prepare authentic, freshly cooked, piping-hot Maharashtrian meals — including unlimited Pithla Bhakri, Thecha, Dal-Rice, seasonal vegetables, and hot village tea. Clean bottled/filtered drinking water is provided at basecamps.'
+    },
+    {
+      q: 'Do I need special trekking shoes or gear?',
+      a: 'For Sahyadri trails, good trekking shoes or sneakers with deep rubber lugs/grip are essential, especially during monsoon rocky paths or ladder sections. You do not need expensive technical gear — just a comfortable 20-30L backpack, 2 liters of water, rain poncho/jacket, personal ID, and an extra change of dry clothes.'
     }
   ];
 
@@ -63,7 +67,7 @@ const ContactPage = () => {
           email: '',
           phone: '',
           subject: 'Trek Inquiry',
-          trekOfInterest: 'Kedarkantha Winter Snow Trek',
+          trekOfInterest: 'Harishchandragad & Kokankada Cliff Trek',
           message: ''
         });
       }
@@ -83,10 +87,10 @@ const ContactPage = () => {
             Get in Touch
           </span>
           <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-forest-950">
-            Talk to Our Expedition Leaders
+            Talk to Our Sahyadri Trek Leaders
           </h1>
           <p className="mt-3 text-stone-600 text-sm">
-            Have questions about high-altitude fitness, gear recommendations, or corporate group bookings? We are here to guide you.
+            Have questions about trail difficulty, weekend batch pickups from Pune/Mumbai, or corporate offsite treks? We are here to guide you.
           </p>
         </div>
 
@@ -103,7 +107,7 @@ const ContactPage = () => {
                   <MapPin className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                   <div>
                     <strong className="block text-white font-bold">Operational Hubs:</strong>
-                    <span className="text-stone-300">Dehradun Basecamp, Uttarakhand & Old Manali Hub, Himachal Pradesh, India</span>
+                    <span className="text-stone-300">Pune Hub (FC Road / Wakad) & Mumbai Hub (Dadar / Thane / Navi Mumbai), Maharashtra, India</span>
                   </div>
                 </div>
 
@@ -211,13 +215,13 @@ const ContactPage = () => {
                       onChange={(e) => setFormData({ ...formData, trekOfInterest: e.target.value })}
                       className="w-full bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none font-medium"
                     >
-                      <option value="Kedarkantha Winter Snow Trek">Kedarkantha Winter Snow Trek</option>
-                      <option value="Hampta Pass & Chandratal Lake">Hampta Pass & Chandratal Lake</option>
-                      <option value="Kasol & Kheerganga Weekend Escape">Kasol & Kheerganga Weekend Escape</option>
-                      <option value="Har Ki Dun Valley of Gods">Har Ki Dun Valley of Gods</option>
-                      <option value="Brahmatal Winter Summit">Brahmatal Winter Summit</option>
-                      <option value="Triund Weekend Trek">Triund Weekend Trek</option>
-                      <option value="Custom Corporate Group Trek">Custom Corporate Group Trek</option>
+                      <option value="Harishchandragad & Kokankada Cliff Trek">Harishchandragad & Kokankada Cliff Trek</option>
+                      <option value="Kalsubai Peak – Highest Point of Maharashtra (5,400 ft)">Kalsubai Peak – Highest Point of Maharashtra (5,400 ft)</option>
+                      <option value="Devkund Secret Waterfall Trail Trek">Devkund Secret Waterfall Trail Trek</option>
+                      <option value="Rajmachi Fort & Kondane Caves Weekend Camp">Rajmachi Fort & Kondane Caves Weekend Camp</option>
+                      <option value="Torna Fort – Monumental Prachandagad Trek">Torna Fort – Monumental Prachandagad Trek</option>
+                      <option value="Sandhan Valley – Valley of Shadows Canyon Trek">Sandhan Valley – Valley of Shadows Canyon Trek</option>
+                      <option value="Custom Corporate / College Sahyadri Trek">Custom Corporate / College Sahyadri Trek</option>
                     </select>
                   </div>
                 </div>

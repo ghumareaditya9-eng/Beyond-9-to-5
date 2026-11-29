@@ -64,7 +64,7 @@ const Footer = () => {
 
             <p className="text-stone-400 text-sm leading-relaxed max-w-sm">
               <strong className="text-stone-200">Escape the Routine. Explore the Extraordinary.</strong><br />
-              We build premier trekking expeditions and community weekend escapes crafted to help you unplug from your desk and reconnect with the wild summits of the Himalayas.
+              We build premier trekking expeditions and weekend escapes crafted to help you unplug from your desk and reconnect with the wild summits of the Sahyadris in Maharashtra.
             </p>
 
             {/* Official Instagram Box */}
@@ -92,7 +92,7 @@ const Footer = () => {
                 <Link to="/" className="hover:text-emerald-400 transition-colors">Home</Link>
               </li>
               <li>
-                <Link to="/treks" className="hover:text-emerald-400 transition-colors">All Treks & Expeditions</Link>
+                <Link to="/treks" className="hover:text-emerald-400 transition-colors">Maharashtra Treks</Link>
               </li>
               <li>
                 <Link to="/about" className="hover:text-emerald-400 transition-colors">About Beyond 9 to 5</Link>
@@ -106,35 +106,40 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Popular Himalayan Treks */}
+          {/* Popular Maharashtra Sahyadri Treks */}
           <div>
             <h3 className="text-white font-bold text-sm uppercase tracking-wider mb-4 border-l-2 border-emerald-500 pl-2.5">
               Popular Treks
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link to="/treks/kedarkantha-winter-snow-trek" className="hover:text-amber-400 transition-colors">
-                  Kedarkantha Winter Summit
+                <Link to="/treks/harishchandragad-kokankada-cliff-trek" className="hover:text-amber-400 transition-colors">
+                  Harishchandragad & Kokankada
                 </Link>
               </li>
               <li>
-                <Link to="/treks/hampta-pass-chandratal-lake" className="hover:text-amber-400 transition-colors">
-                  Hampta Pass & Chandratal
+                <Link to="/treks/kalsubai-peak-highest-point-maharashtra" className="hover:text-amber-400 transition-colors">
+                  Kalsubai Peak (5,400 ft)
                 </Link>
               </li>
               <li>
-                <Link to="/treks/kasol-kheerganga-tosh-weekend-escape" className="hover:text-amber-400 transition-colors">
-                  Kasol & Kheerganga
+                <Link to="/treks/devkund-secret-waterfall-trail-trek" className="hover:text-amber-400 transition-colors">
+                  Devkund Secret Waterfall
                 </Link>
               </li>
               <li>
-                <Link to="/treks/brahmatal-winter-summit-trek" className="hover:text-amber-400 transition-colors">
-                  Brahmatal Frozen Lake
+                <Link to="/treks/rajmachi-fort-kondane-caves-weekend-camp" className="hover:text-amber-400 transition-colors">
+                  Rajmachi Fort & Camping
                 </Link>
               </li>
               <li>
-                <Link to="/treks/triund-snowline-weekend-trek" className="hover:text-amber-400 transition-colors">
-                  Triund Weekend Trek
+                <Link to="/treks/sandhan-valley-canyon-trek-rappelling" className="hover:text-amber-400 transition-colors">
+                  Sandhan Valley Canyon
+                </Link>
+              </li>
+              <li>
+                <Link to="/treks/torna-fort-prachandagad-monsoon-trek" className="hover:text-amber-400 transition-colors">
+                  Torna Fort (Prachandagad)
                 </Link>
               </li>
             </ul>
@@ -148,7 +153,7 @@ const Footer = () => {
             <ul className="space-y-3 text-xs text-stone-400">
               <li className="flex items-start space-x-2.5">
                 <MapPin className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <span>BEYOND 9 TO 5 Adventures, Dehradun & Manali Operational Hubs, India</span>
+                <span>BEYOND 9 TO 5 Adventures, Pune (FC Road / Wakad) & Mumbai (Dadar / Thane) Operational Hubs, Maharashtra</span>
               </li>
               <li className="flex items-center space-x-2.5">
                 <Phone className="w-4 h-4 text-emerald-400 shrink-0" />

@@ -32,8 +32,8 @@ const AdminContentPage = () => {
   const [testimonials, setTestimonials] = useState([]);
   const [newTestimonial, setNewTestimonial] = useState({
     name: '',
-    designation: 'Tech Lead @ Bangalore',
-    trekName: 'Kedarkantha Winter Snow Trek',
+    designation: 'Product Manager @ Hinjawadi, Pune',
+    trekName: 'Harishchandragad & Kokankada Cliff Trek',
     avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
     rating: 5,
     comment: ''
@@ -112,8 +112,8 @@ const AdminContentPage = () => {
         setMsg('Testimonial added successfully!');
         setNewTestimonial({
           name: '',
-          designation: 'Tech Lead @ Bangalore',
-          trekName: 'Kedarkantha Winter Snow Trek',
+          designation: 'Product Manager @ Hinjawadi, Pune',
+          trekName: 'Harishchandragad & Kokankada Cliff Trek',
           avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
           rating: 5,
           comment: ''
@@ -226,7 +226,7 @@ const AdminContentPage = () => {
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Kedarkantha Sunrise Push"
+                    placeholder="e.g. Kokankada Sunset & Cloud Cover"
                     value={newGalleryItem.title}
                     onChange={(e) => setNewGalleryItem({ ...newGalleryItem, title: e.target.value })}
                     className="w-full bg-stone-50 border border-stone-200 rounded-xl p-2.5 font-medium"
@@ -238,7 +238,7 @@ const AdminContentPage = () => {
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Uttarakhand Himalayas"
+                    placeholder="e.g. Ahmednagar / Pune, Maharashtra"
                     value={newGalleryItem.location}
                     onChange={(e) => setNewGalleryItem({ ...newGalleryItem, location: e.target.value })}
                     className="w-full bg-stone-50 border border-stone-200 rounded-xl p-2.5 font-medium"
@@ -355,7 +355,7 @@ const AdminContentPage = () => {
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Kedarkantha Winter Snow Trek"
+                    placeholder="e.g. Harishchandragad & Kokankada Cliff Trek"
                     value={newTestimonial.trekName}
                     onChange={(e) => setNewTestimonial({ ...newTestimonial, trekName: e.target.value })}
                     className="w-full bg-stone-50 border border-stone-200 rounded-xl p-2.5 font-medium"

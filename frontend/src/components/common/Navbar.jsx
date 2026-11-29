@@ -114,7 +114,7 @@ const Navbar = () => {
                   BEYOND <span className="text-adventure-orange ml-1">9 TO 5</span>
                 </span>
                 <span className="text-[10px] tracking-widest text-emerald-300/80 uppercase font-medium mt-0.5">
-                  Trek & Adventure Club
+                  Maharashtra Sahyadri Treks
                 </span>
               </div>
             </Link>

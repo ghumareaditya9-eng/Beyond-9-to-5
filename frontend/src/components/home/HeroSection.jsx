@@ -46,7 +46,7 @@ const HeroSection = () => {
         {/* Sub-tag Badge */}
         <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-forest-800/80 backdrop-blur-md border border-emerald-400/30 text-amber-300 text-xs sm:text-sm font-semibold mb-6 shadow-lg">
           <Sparkles className="w-4 h-4 text-adventure-orange" />
-          <span>India’s Leading Adventure Community For Working Professionals</span>
+          <span>Explore Maharashtra with Beyond 9 to 5 • Discover the Sahyadris</span>
         </div>
 
         {/* Main Title */}
@@ -60,7 +60,7 @@ const HeroSection = () => {
         </p>
 
         <p className="text-sm sm:text-base text-stone-300/90 max-w-2xl mb-10 leading-relaxed font-light">
-          Swap deadlines for mountain peaks and spreadsheets for starry skies. Discover certified Himalayan summit treks and weekend trail escapes crafted for the adventurous soul.
+          Swap endless work deadlines for raw Sahyadri mountain peaks and spreadsheets for campfire skies. Discover certified Maharashtra fort treks, secret waterfall trails, and weekend escapes.
         </p>
 
         {/* CTA Buttons */}
@@ -70,7 +70,7 @@ const HeroSection = () => {
             className="bg-adventure-orange hover:bg-adventure-orange-hover text-white font-bold px-8 py-3.5 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-200 flex items-center space-x-2 group text-base"
           >
             <Compass className="w-5 h-5 group-hover:rotate-45 transition-transform" />
-            <span>Explore Treks</span>
+            <span>Explore Maharashtra Treks</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
 
@@ -78,7 +78,7 @@ const HeroSection = () => {
             to="/gallery"
             className="bg-forest-900/80 hover:bg-forest-800 text-white border border-forest-700/80 font-bold px-7 py-3.5 rounded-xl backdrop-blur-md transition-all duration-200 text-base"
           >
-            Instagram Community
+            Sahyadri Community Feed
           </Link>
         </div>
 
@@ -89,10 +89,10 @@ const HeroSection = () => {
             <div className="flex items-center space-x-2 bg-stone-50 p-2.5 rounded-xl border border-stone-200">
               <MapPin className="w-5 h-5 text-forest-700 shrink-0" />
               <div className="flex-1">
-                <label className="block text-[10px] font-bold text-stone-500 uppercase">Where to?</label>
+                <label className="block text-[10px] font-bold text-stone-500 uppercase">Region / Fort</label>
                 <input
                   type="text"
-                  placeholder="e.g. Kedarkantha, Kasol"
+                  placeholder="e.g. Harishchandragad, Kalsubai..."
                   value={searchDestination}
                   onChange={(e) => setSearchDestination(e.target.value)}
                   className="w-full bg-transparent text-sm text-forest-950 font-semibold focus:outline-none placeholder:text-stone-400 placeholder:font-normal"
